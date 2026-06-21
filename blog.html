@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Blog &amp; Podcast | NuruLife Productions</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css" rel="stylesheet"/><link href="css/animations.css" rel="stylesheet"/>
+<style>
+    .blog-grid{display:grid;grid-template-columns:2fr 1fr;gap:60px;margin-top:60px;}
+    .blog-featured{background:var(--white);border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:var(--transition);}
+    .blog-featured:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+    .bf-visual{height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .bf-v1{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));}
+    .bf-v2{background:linear-gradient(135deg,var(--blue-dark),var(--blue));}
+    .bf-v3{background:linear-gradient(135deg,#2d1a00,#6b3d00);}
+    .bf-overlay{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.02) 0,rgba(255,255,255,0.02) 1px,transparent 0,transparent 30px);}
+    .bf-icon{font-size:80px;opacity:0.2;position:relative;z-index:1;}
+    .bf-cat{position:absolute;top:16px;left:16px;z-index:2;padding:4px 12px;background:var(--orange);color:var(--white);border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;}
+    .bf-body{padding:32px;}
+    .bf-meta{display:flex;gap:16px;margin-bottom:12px;}
+    .bf-meta span{font-size:11px;color:var(--xlgray);}
+    .bf-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:24px;color:var(--blue);margin-bottom:12px;line-height:1.3;}
+    .bf-excerpt{font-size:15px;color:var(--lgray);line-height:1.8;margin-bottom:20px;}
+    .bf-author{display:flex;align-items:center;gap:12px;}
+    .bf-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;color:var(--white);}
+    .bf-author-name{font-weight:700;font-size:14px;color:var(--blue);}
+    .bf-author-role{font-size:11px;color:var(--xlgray);}
+    .bf-read{display:inline-flex;align-items:center;gap:6px;color:var(--maroon);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:16px;transition:var(--transition);}
+    .bf-read:hover{gap:10px;color:var(--orange);}
+    .blog-sidebar{}
+    .sidebar-section{margin-bottom:40px;}
+    .sidebar-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--orange);}
+    .sidebar-post{display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+    .sidebar-post:last-child{border-bottom:none;}
+    .sp-thumb{width:60px;height:60px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;}
+    .sp-title{font-weight:700;font-size:13px;color:var(--blue);margin-bottom:4px;line-height:1.4;}
+    .sp-meta{font-size:11px;color:var(--xlgray);}
+    .cat-tags{display:flex;flex-wrap:wrap;gap:8px;}
+    .cat-tag{padding:6px 14px;background:var(--light);border-radius:20px;font-size:12px;color:var(--blue);font-weight:600;transition:var(--transition);cursor:pointer;}
+    .cat-tag:hover{background:var(--maroon);color:var(--white);}
+    .blog-posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+    .blog-card{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:var(--transition);}
+    .blog-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(242,125,22,0.3);}
+    .bc-visual{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .bc-icon{font-size:48px;opacity:0.3;position:relative;z-index:1;}
+    .bc-cat{position:absolute;top:12px;left:12px;z-index:2;padding:3px 10px;background:var(--orange);color:var(--white);border-radius:20px;font-size:9px;font-weight:700;letter-spacing:1px;}
+    .bc-body{padding:20px;}
+    .bc-meta{font-size:11px;color:var(--xlgray);margin-bottom:8px;}
+    .bc-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;color:var(--blue);margin-bottom:8px;line-height:1.4;}
+    .bc-excerpt{font-size:13px;color:var(--lgray);line-height:1.65;margin-bottom:12px;}
+    .bc-author{display:flex;align-items:center;gap:8px;}
+    .bc-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:10px;color:var(--white);}
+    .bc-name{font-size:12px;font-weight:700;color:var(--blue);}
+    .podcast-section{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));border-radius:24px;padding:60px;margin-top:60px;border:1px solid rgba(242,125,22,0.2);}
+    .podcast-episodes{display:flex;flex-direction:column;gap:16px;margin-top:32px;}
+    .ep-card{display:flex;gap:20px;align-items:center;padding:20px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.08);transition:var(--transition);}
+    .ep-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(242,125,22,0.3);}
+    .ep-num{width:48px;height:48px;border-radius:10px;background:var(--maroon);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;color:var(--white);flex-shrink:0;border:1px solid rgba(242,125,22,0.3);}
+    .ep-info{flex:1;}
+    .ep-title{font-weight:700;font-size:15px;color:var(--white);margin-bottom:4px;}
+    .ep-desc{font-size:13px;color:rgba(255,255,255,0.5);}
+    .ep-meta{font-size:11px;color:var(--orange);margin-top:4px;}
+    .ep-play{width:40px;height:40px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--white);flex-shrink:0;transition:var(--transition);}
+    .ep-play:hover{background:var(--maroon);transform:scale(1.1);}
+    .platforms-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+    .platform-btn{display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:var(--white);font-size:13px;font-weight:600;transition:var(--transition);}
+    .platform-btn:hover{background:var(--orange);border-color:var(--orange);}
+    @media(max-width:900px){.blog-grid{grid-template-columns:1fr;}.blog-posts-grid{grid-template-columns:1fr;}.podcast-section{padding:32px 20px;}}
+  </style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-follower"></div>
+<div id="scroll-progress"></div>
+<div class="announce-bar">🎙️ <strong>NuruLife Conversations Podcast</strong> launching <strong>September 2026</strong>  ·  <a href="#podcast">Preview Episodes →</a><button class="announce-close">×</button></div>
+<nav>
+<a class="nav-logo" href="index.html"><div class="nav-logo-mark">NL</div><div class="nav-logo-text"><div class="brand">NURULIFE</div><div class="sub">Productions</div></div></a>
+<div class="nav-center"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="productions.html">Productions</a><a class="nav-link" href="fellowship.html">Fellowship</a><a class="nav-link" href="services.html">Services</a><a class="nav-link active" href="blog.html">Blog</a><a class="nav-link" href="contact.html">Contact</a></div>
+<div class="nav-right"><div class="nav-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div><a class="nav-cta" href="contact.html">✦ Partner With Us</a></div>
+<button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-menu-close">×</button><nav class="mobile-menu-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="productions.html">Productions</a><a href="fellowship.html">Fellowship</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav><div class="mobile-menu-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div></div>
+<div class="page-hero">
+<div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+<div class="page-hero-content">
+<div class="page-hero-tag">Blog &amp; Podcast</div>
+<h1 class="page-hero-title">Stories. <span class="hl">Insights.</span><br/>Conversations.</h1>
+<p class="page-hero-desc">Articles, devotionals, creative insights, and podcast episodes from the NuruLife team. Faith, creativity, culture, and purpose — explored with honesty and depth.</p>
+</div>
+</div>
+<section class="section">
+<div class="blog-grid">
+<div>
+<!-- FEATURED ARTICLES -->
+<div class="section-tag">Featured Articles</div>
+<div style="display:flex;flex-direction:column;gap:28px;margin-top:24px;">
+<div class="blog-featured fade-up">
+<div class="bf-visual bf-v1"><div class="bf-overlay"></div><span class="bf-icon">✍️</span><span class="bf-cat">Creativity &amp; Faith</span></div>
+<div class="bf-body">
+<div class="bf-meta"><span>📅 June 2026</span><span>⏱️ 8 min read</span></div>
+<div class="bf-title">The Theology of Creativity: Why Your Art is an Act of Worship</div>
+<div class="bf-excerpt">We were made in the image of a Creator God. When we create — when we write, film, paint, sing, or design — we are not just making things. We are reflecting the nature of the One who made us. This is the foundation of everything NuruLife Productions believes about creative work...</div>
+<div class="bf-author">
+<div class="bf-avatar" style="background:var(--maroon);">BI</div>
+<div><div class="bf-author-name">Brian Ingwee</div><div class="bf-author-role">CEO &amp; Co-Founder</div></div>
+</div>
+<a class="bf-read" href="#">Read Article →</a>
+</div>
+</div>
+<div class="blog-featured fade-up delay-1">
+<div class="bf-visual bf-v2"><div class="bf-overlay"></div><span class="bf-icon">🎬</span><span class="bf-cat">Film &amp; Storytelling</span></div>
+<div class="bf-body">
+<div class="bf-meta"><span>📅 May 2026</span><span>⏱️ 6 min read</span></div>
+<div class="bf-title">What Beneath the Silence Taught Us About Mental Health, Faith, and Community</div>
+<div class="bf-excerpt">When we staged Beneath the Silence at Murang'a University of Technology in March 2026, we didn't know what to expect. What we got was something that changed us — and, we believe, changed the audience too. Here's what we learned...</div>
+<div class="bf-author">
+<div class="bf-avatar" style="background:var(--blue);">GK</div>
+<div><div class="bf-author-name">Grace Kanyiri</div><div class="bf-author-role">CCO &amp; Co-Founder</div></div>
+</div>
+<a class="bf-read" href="#">Read Article →</a>
+</div>
+</div>
+<div class="blog-featured fade-up delay-2">
+<div class="bf-visual bf-v3"><div class="bf-overlay"></div><span class="bf-icon">🌍</span><span class="bf-cat">African Storytelling</span></div>
+<div class="bf-body">
+<div class="bf-meta"><span>📅 April 2026</span><span>⏱️ 10 min read</span></div>
+<div class="bf-title">African Voices, Universal Truths: Why the World Needs Our Stories</div>
+<div class="bf-excerpt">There is a narrative about Africa that the world has been telling for too long — a narrative of poverty, conflict, and helplessness. It is not the whole story. It is not even the most important story. The most important story is the one we have not yet told ourselves...</div>
+<div class="bf-author">
+<div class="bf-avatar" style="background:#6b3d00;">DT</div>
+<div><div class="bf-author-name">David Testimony</div><div class="bf-author-role">Head of Communications &amp; Publishing</div></div>
+</div>
+<a class="bf-read" href="#">Read Article →</a>
+</div>
+</div>
+</div>
+</div>
+<!-- SIDEBAR -->
+<div class="fade-right">
+<div class="sidebar-section">
+<div class="sidebar-title">Recent Posts</div>
+<div class="sidebar-post"><div class="sp-thumb" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));">🙏</div><div><div class="sp-title">5 Scriptures Every Christian Creative Needs to Know</div><div class="sp-meta">Sandra Mutanu · June 2026</div></div></div>
+<div class="sidebar-post"><div class="sp-thumb" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue));">🎭</div><div><div class="sp-title">How to Audition for a NuruLife Production</div><div class="sp-meta">Esther Karimeri · May 2026</div></div></div>
+<div class="sidebar-post"><div class="sp-thumb" style="background:linear-gradient(135deg,#2d1a00,#6b3d00);">📷</div><div><div class="sp-title">Cinematography on a Budget: 7 Tips for African Filmmakers</div><div class="sp-meta">John Mwadown · May 2026</div></div></div>
+<div class="sidebar-post"><div class="sp-thumb" style="background:linear-gradient(135deg,#1a0a2a,#3d1a5a);">✍️</div><div><div class="sp-title">The Power of the Swahili Narrative in Modern Film</div><div class="sp-meta">David Testimony · April 2026</div></div></div>
+</div>
+<div class="sidebar-section">
+<div class="sidebar-title">Categories</div>
+<div class="cat-tags">
+<span class="cat-tag">Creativity &amp; Faith</span>
+<span class="cat-tag">Film &amp; Storytelling</span>
+<span class="cat-tag">African Culture</span>
+<span class="cat-tag">Mental Health</span>
+<span class="cat-tag">Leadership</span>
+<span class="cat-tag">Devotionals</span>
+<span class="cat-tag">Behind the Scenes</span>
+<span class="cat-tag">Industry Insights</span>
+<span class="cat-tag">Fellowship</span>
+</div>
+</div>
+<div class="sidebar-section">
+<div class="sidebar-title">Follow Us</div>
+<div style="display:flex;flex-direction:column;gap:10px;">
+<a href="https://instagram.com/NuruLifeProductions" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--orange)'" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--light);border-radius:8px;border:1px solid var(--border);transition:var(--transition);color:var(--blue);font-weight:600;font-size:14px;" target="_blank">📸 <span>@NuruLifeProductions</span><span style="margin-left:auto;font-size:11px;color:var(--xlgray);">Instagram</span></a>
+<a href="https://youtube.com/@NuruLifeProductions" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--orange)'" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--light);border-radius:8px;border:1px solid var(--border);transition:var(--transition);color:var(--blue);font-weight:600;font-size:14px;" target="_blank">▶️ <span>@NuruLifeProductions</span><span style="margin-left:auto;font-size:11px;color:var(--xlgray);">YouTube</span></a>
+<a href="https://tiktok.com/@NuruLifeProductions" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--orange)'" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--light);border-radius:8px;border:1px solid var(--border);transition:var(--transition);color:var(--blue);font-weight:600;font-size:14px;" target="_blank">🎵 <span>@NuruLifeProductions</span><span style="margin-left:auto;font-size:11px;color:var(--xlgray);">TikTok</span></a>
+<a href="mailto:nurulifeproduction@gmail.com" onmouseout="this.style.borderColor='var(--border)'" onmouseover="this.style.borderColor='var(--orange)'" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--light);border-radius:8px;border:1px solid var(--border);transition:var(--transition);color:var(--blue);font-weight:600;font-size:14px;">✉️ <span>nurulifeproduction@gmail.com</span></a>
+</div>
+</div>
+</div>
+</div>
+<!-- MORE ARTICLES -->
+<div style="margin-top:80px;">
+<div class="section-tag">More Articles</div>
+<div class="blog-posts-grid">
+<div class="blog-card fade-up">
+<div class="bc-visual bf-v1"><div class="bf-overlay"></div><span class="bc-icon">🎓</span><span class="bc-cat">Fellowship</span></div>
+<div class="bc-body">
+<div class="bc-meta">Sandra Mutanu · June 2026 · 5 min</div>
+<div class="bc-title">5 Scriptures Every Christian Creative Needs to Know</div>
+<div class="bc-excerpt">Your creativity is not separate from your faith. Here are five scriptures that will transform how you see your creative calling...</div>
+<div class="bc-author"><div class="bc-av" style="background:var(--maroon);">SM</div><div class="bc-name">Sandra Mutanu</div></div>
+</div>
+</div>
+<div class="blog-card fade-up delay-1">
+<div class="bc-visual bf-v2"><div class="bf-overlay"></div><span class="bc-icon">🎭</span><span class="bc-cat">Acting</span></div>
+<div class="bc-body">
+<div class="bc-meta">Esther Karimeri · May 2026 · 4 min</div>
+<div class="bc-title">How to Audition for a NuruLife Production</div>
+<div class="bc-excerpt">Thinking of auditioning for a NuruLife production? Here's everything you need to know — from what we're looking for to how to prepare...</div>
+<div class="bc-author"><div class="bc-av" style="background:#6b3d00;">EK</div><div class="bc-name">Esther Karimeri</div></div>
+</div>
+</div>
+<div class="blog-card fade-up delay-2">
+<div class="bc-visual bf-v3"><div class="bf-overlay"></div><span class="bc-icon">📷</span><span class="bc-cat">Cinematography</span></div>
+<div class="bc-body">
+<div class="bc-meta">John Mwadown · May 2026 · 7 min</div>
+<div class="bc-title">Cinematography on a Budget: 7 Tips for African Filmmakers</div>
+<div class="bc-excerpt">You don't need a RED camera to tell a great story. Here are seven practical tips for getting professional-quality footage on a limited budget...</div>
+<div class="bc-author"><div class="bc-av" style="background:#1a3a1a;">JM</div><div class="bc-name">John Mwadown</div></div>
+</div>
+</div>
+<div class="blog-card fade-up">
+<div class="bc-visual" style="background:linear-gradient(135deg,#1a0a2a,#3d1a5a);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;"><div class="bf-overlay"></div><span class="bc-icon">✍️</span><span class="bc-cat">Writing</span></div>
+<div class="bc-body">
+<div class="bc-meta">David Testimony · April 2026 · 6 min</div>
+<div class="bc-title">The Power of the Swahili Narrative in Modern Film</div>
+<div class="bc-excerpt">Swahili is not just a language. It is a worldview, a culture, and a storytelling tradition that has shaped East Africa for centuries. Here's why it matters for modern film...</div>
+<div class="bc-author"><div class="bc-av" style="background:#3a3a0a;">DT</div><div class="bc-name">David Testimony</div></div>
+</div>
+</div>
+<div class="blog-card fade-up delay-1">
+<div class="bc-visual" style="background:linear-gradient(135deg,#0a1a0a,#1a3a1a);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;"><div class="bf-overlay"></div><span class="bc-icon">🌍</span><span class="bc-cat">Advocacy</span></div>
+<div class="bc-body">
+<div class="bc-meta">Grace Kanyiri · April 2026 · 8 min</div>
+<div class="bc-title">Justice, Redemption, and the Stories We Need to Tell</div>
+<div class="bc-excerpt">Kenya's justice system is broken. But stories have the power to change systems. Here's why NuruLife Productions is committed to telling stories of justice and redemption...</div>
+<div class="bc-author"><div class="bc-av" style="background:var(--blue);">GK</div><div class="bc-name">Grace Kanyiri</div></div>
+</div>
+</div>
+<div class="blog-card fade-up delay-2">
+<div class="bc-visual" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;"><div class="bf-overlay"></div><span class="bc-icon">🤖</span><span class="bc-cat">Technology</span></div>
+<div class="bc-body">
+<div class="bc-meta">Brian Ingwee · March 2026 · 9 min</div>
+<div class="bc-title">AI and the African Creative: Friend, Foe, or Tool?</div>
+<div class="bc-excerpt">I built a StoryAI prototype as my fourth-year project. Here's what I learned about AI, creativity, and what it means for African Christian storytellers...</div>
+<div class="bc-author"><div class="bc-av" style="background:var(--maroon);">BI</div><div class="bc-name">Brian Ingwee</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- PODCAST SECTION -->
+<div class="podcast-section" id="podcast">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;">
+<div>
+<div class="section-tag" style="color:var(--orange);">Podcast</div>
+<h2 class="section-title text-white">NuruLife <span class="hl-o">Conversations</span></h2>
+<p class="section-desc" style="color:rgba(255,255,255,0.6);">Our flagship monthly podcast exploring faith, creativity, culture, and purpose. Long-form conversations with Christian creatives, leaders, and thinkers who are making an impact in their field.</p>
+<p class="section-desc" style="color:rgba(255,255,255,0.6);margin-top:12px;">Launching September 2026. Subscribe now to be notified when Episode 1 drops.</p>
+<div class="platforms-row">
+<a class="platform-btn" href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️ YouTube</a>
+<a class="platform-btn" href="#">🎵 Spotify</a>
+<a class="platform-btn" href="#">🍎 Apple Podcasts</a>
+<a class="platform-btn" href="#">🎙️ Google Podcasts</a>
+</div>
+</div>
+<div>
+<div style="font-size:12px;color:var(--orange);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">Upcoming Episodes</div>
+<div class="podcast-episodes">
+<div class="ep-card">
+<div class="ep-num">01</div>
+<div class="ep-info">
+<div class="ep-title">Why I Create — The Theology of Creativity</div>
+<div class="ep-desc">Brian Ingwee &amp; Grace Kanyiri on the biblical foundations of creative work</div>
+<div class="ep-meta">September 2026 · ~60 min</div>
+</div>
+<div class="ep-play">▶</div>
+</div>
+<div class="ep-card">
+<div class="ep-num">02</div>
+<div class="ep-info">
+<div class="ep-title">Mental Health &amp; Faith — Breaking the Silence</div>
+<div class="ep-desc">An honest conversation about mental health in the Kenyan church</div>
+<div class="ep-meta">September 2026 · ~55 min</div>
+</div>
+<div class="ep-play">▶</div>
+</div>
+<div class="ep-card">
+<div class="ep-num">03</div>
+<div class="ep-info">
+<div class="ep-title">Building a Creative Career Without Compromising Your Faith</div>
+<div class="ep-desc">Practical wisdom for Christian creatives navigating the industry</div>
+<div class="ep-meta">October 2026 · ~50 min</div>
+</div>
+<div class="ep-play">▶</div>
+</div>
+<div class="ep-card">
+<div class="ep-num">04</div>
+<div class="ep-info">
+<div class="ep-title">African Storytelling — Reclaiming Our Narrative</div>
+<div class="ep-desc">Why African stories matter and how we tell them with excellence</div>
+<div class="ep-meta">November 2026 · ~65 min</div>
+</div>
+<div class="ep-play">▶</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="newsletter-strip"><div class="newsletter-inner"><div class="newsletter-text"><h3>Never Miss an Article</h3><p>Get new articles, podcast episodes, and NuruLife updates delivered to your inbox.</p></div><form class="newsletter-form" onsubmit="return false;"><input placeholder="Your email address" type="email"/><button type="submit">Subscribe</button></form></div></div>
+<footer><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="fb-logo">NURU<span>LIFE</span> PRODUCTIONS</div><div class="fb-tag">Shining Light · Transforming Lives</div><div class="fb-desc">A Kenyan Christian media organization producing transformative films, stage productions, podcasts, and creative arts content.</div><div class="fb-scripture">"You are the light of the world." — Matthew 5:14</div><div class="footer-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a><a href="mailto:nurulifeproduction@gmail.com">✉️</a></div></div><div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="productions.html">Productions</a></li><li><a href="fellowship.html">Fellowship</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-col"><h4>Blog</h4><ul><li><a href="blog.html">All Articles</a></li><li><a href="blog.html">Creativity &amp; Faith</a></li><li><a href="blog.html">Film &amp; Storytelling</a></li><li><a href="blog.html">Devotionals</a></li><li><a href="#podcast">Podcast</a></li></ul></div><div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:nurulifeproduction@gmail.com">nurulifeproduction@gmail.com</a></li><li><a href="https://instagram.com/NuruLifeProductions" target="_blank">@NuruLifeProductions</a></li><li><a href="contact.html">Send a Message</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 <span class="hl">NuruLife Productions</span>. All rights reserved. Brand by <span class="hl">Ingweplex</span>.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></footer>
+<button id="back-to-top">↑</button>
+<a href="https://wa.me/254000000000" id="whatsapp-btn" target="_blank">💬</a>
+<script src="js/main.js"></script>
+</body>
+</html>

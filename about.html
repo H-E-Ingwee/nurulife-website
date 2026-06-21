@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>About Us | NuruLife Productions</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css" rel="stylesheet"/><link href="css/animations.css" rel="stylesheet"/>
+<style>
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .story-quote{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(24px,3vw,36px);color:var(--blue);line-height:1.3;margin-bottom:16px;}
+    .story-quote .hl{color:var(--maroon);}
+    .story-attr{font-size:13px;color:var(--orange);font-weight:700;letter-spacing:1px;}
+    .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:60px;}
+    .mission-card{padding:40px;border-radius:var(--radius);border:1px solid var(--border);}
+    .mission-card.vision{background:linear-gradient(135deg,var(--blue),var(--blue-mid));border-color:rgba(242,125,22,0.2);}
+    .mission-card.mission{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));border-color:rgba(242,125,22,0.2);}
+    .mc-label{font-size:11px;color:var(--orange);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+    .mc-text{font-family:'Montserrat',sans-serif;font-weight:700;font-size:18px;color:var(--white);line-height:1.6;}
+    .values-full{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;}
+    .value-card{padding:32px 24px;border-radius:var(--radius);background:var(--white);border:1px solid var(--border);text-align:center;transition:var(--transition);box-shadow:var(--shadow);}
+    .value-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(242,125,22,0.3);}
+    .value-icon{font-size:40px;margin-bottom:16px;display:block;}
+    .value-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;color:var(--blue);margin-bottom:8px;}
+    .value-desc{font-size:13px;color:var(--lgray);line-height:1.7;}
+    .team-full{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:60px;}
+    .team-full-card{background:var(--white);border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:var(--transition);display:grid;grid-template-columns:200px 1fr;}
+    .team-full-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(242,125,22,0.3);}
+    .tfc-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;position:relative;overflow:hidden;}
+    .tfc-avatar{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:32px;color:var(--white);border:3px solid rgba(255,255,255,0.3);margin-bottom:12px;position:relative;z-index:1;}
+    .tfc-initials{font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1;}
+    .tfc-body{padding:28px;}
+    .tfc-name{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:var(--blue);margin-bottom:4px;}
+    .tfc-title{font-size:11px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+    .tfc-bio{font-size:14px;color:var(--lgray);line-height:1.75;margin-bottom:16px;}
+    .tfc-quote{font-size:13px;color:var(--maroon);font-style:italic;padding:10px 14px;background:rgba(115,14,32,0.06);border-left:3px solid var(--maroon);border-radius:0 6px 6px 0;margin-bottom:14px;}
+    .tfc-skills{display:flex;flex-wrap:wrap;gap:6px;}
+    .tfc-edu{font-size:12px;color:var(--xlgray);margin-top:10px;display:flex;align-items:center;gap:6px;}
+    .channels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+    .channel-card{padding:36px 28px;border-radius:var(--radius);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:var(--transition);}
+    .channel-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-6px);border-color:rgba(242,125,22,0.3);}
+    .channel-icon{font-size:36px;margin-bottom:16px;display:block;}
+    .channel-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:17px;color:var(--white);margin-bottom:8px;}
+    .channel-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;}
+    .channel-tag{display:inline-block;margin-top:12px;padding:4px 12px;background:rgba(242,125,22,0.12);border-radius:20px;font-size:11px;color:var(--orange);font-weight:600;}
+    .sdg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+    .sdg-item{padding:20px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);text-align:center;}
+    .sdg-num{font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--orange);display:block;}
+    .sdg-label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;}
+    @media(max-width:900px){.story-grid,.mission-grid,.team-full{grid-template-columns:1fr;}.values-full,.channels-grid{grid-template-columns:repeat(2,1fr);}.sdg-grid{grid-template-columns:repeat(2,1fr);}.team-full-card{grid-template-columns:1fr;}.tfc-visual{padding:24px;}}
+  </style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-follower"></div>
+<div id="scroll-progress"></div>
+<div class="announce-bar">🎬 <strong>Beneath the Silence</strong> premieres <strong>March 2027</strong>  ·  <a href="productions.html">Learn More →</a><button class="announce-close">×</button></div>
+<nav>
+<a class="nav-logo" href="index.html"><div class="nav-logo-mark">NL</div><div class="nav-logo-text"><div class="brand">NURULIFE</div><div class="sub">Productions</div></div></a>
+<div class="nav-center">
+<a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="productions.html">Productions</a><a class="nav-link" href="fellowship.html">Fellowship</a><a class="nav-link" href="services.html">Services</a><a class="nav-link" href="blog.html">Blog</a><a class="nav-link" href="contact.html">Contact</a>
+</div>
+<div class="nav-right">
+<div class="nav-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div>
+<a class="nav-cta" href="contact.html">✦ Partner With Us</a>
+</div>
+<button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-menu-close">×</button><nav class="mobile-menu-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="productions.html">Productions</a><a href="fellowship.html">Fellowship</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav><div class="mobile-menu-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div></div>
+<!-- PAGE HERO -->
+<div class="page-hero">
+<div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+<div class="page-hero-content">
+<div class="page-hero-tag">About NuruLife</div>
+<h1 class="page-hero-title">Born to <span class="hl">Shine Light</span><br/>Through Story</h1>
+<p class="page-hero-desc">We are a Kenyan Christian media organization on a mission to transform lives through the power of story — and to develop the next generation of African Christian creatives.</p>
+</div>
+</div>
+<!-- FOUNDING STORY -->
+<section class="section">
+<div class="story-grid">
+<div class="fade-left">
+<div class="section-tag">Our Founding Story</div>
+<h2 class="section-title">A Dream <span class="hl">Re-Ignited</span></h2>
+<p class="section-desc">NuruLife Productions was born in 2023 from a conversation between two students who shared a holy dissatisfaction: to create Christian media that actually moves people. Brian Ingwee and Grace Kanyiri looked at the Kenyan Christian media landscape and saw a gap that broke their hearts and ignited their imagination.</p>
+<p class="section-desc" style="margin-top:16px;">They saw a generation of young Kenyans hungry for stories that spoke to their real lives. They saw a church community with deep spiritual roots but limited access to media that reflected those roots with excellence. And they saw an abundance of creative talent with no structured platform to develop and shine.</p>
+<p class="section-desc" style="margin-top:16px;">So they built one. With faith as their foundation, excellence as their standard, and transformation as their measure of success, Brian and Grace founded NuruLife Productions.</p>
+<div style="margin-top:32px;padding:24px;background:var(--light);border-radius:12px;border-left:4px solid var(--orange);">
+<p class="story-quote">"The goal is not to be <span class="hl">popular</span>, but to be <span class="hl">influential</span>."</p>
+<span class="story-attr">— Brian Ingwee to Grace Kanyiri, the statement that re-ignited her creative calling</span>
+</div>
+</div>
+<div class="fade-right">
+<div style="background:linear-gradient(135deg,var(--blue),var(--blue-mid));border-radius:20px;padding:48px;border:1px solid rgba(242,125,22,0.2);position:relative;overflow:hidden;">
+<div style="position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--orange) 0,var(--orange) 1px,transparent 0,transparent 30px);"></div>
+<div style="position:relative;z-index:1;">
+<div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:80px;color:rgba(242,125,22,0.1);line-height:1;margin-bottom:16px;">NURU</div>
+<p style="font-size:15px;color:rgba(255,255,255,0.7);font-style:italic;line-height:1.8;margin-bottom:16px;">"You are the light of the world. A city set on a hill cannot be hidden. Let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven."</p>
+<span style="color:var(--orange);font-weight:700;font-size:13px;">— Matthew 5:14–16</span>
+<div style="margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+<div style="text-align:center;padding:20px;background:rgba(255,255,255,0.05);border-radius:10px;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:36px;color:var(--orange);display:block;">2023</span><span style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Founded</span></div>
+<div style="text-align:center;padding:20px;background:rgba(255,255,255,0.05);border-radius:10px;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:36px;color:var(--orange);display:block;">6</span><span style="font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Founders</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VISION & MISSION -->
+<div class="section-full light-section">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Vision &amp; Mission</div>
+<h2 class="section-title">What We <span class="hl">Believe</span> &amp; <span class="hl">Why</span> We Exist</h2>
+</div>
+<div class="mission-grid">
+<div class="mission-card vision fade-left">
+<div class="mc-label">Our Vision</div>
+<div class="mc-text">"To be a leading global Christian media powerhouse — producing innovative and impactful content that transforms lives, nurtures talent, and shines the light through Biblically grounded, creatively excellent, and socially impactful storytelling, producing innovative and impactful content that transforms lives, nurtures talent, and shines the light through Biblically grounded, creatively excellent, and socially impactful storytelling."</div>
+</div>
+<div class="mission-card mission fade-right">
+<div class="mc-label">Our Mission</div>
+<div class="mc-text">"To create high-quality, biblically inspired content that educates, empowers, and unites communities. Through films, music, writings, and creative arts, we inspire positive change, nurture emerging talent, and establish a legacy of excellence in storytelling."</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CORE VALUES -->
+<section class="section">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Core Values</div>
+<h2 class="section-title">The <span class="hl">Non-Negotiables</span> That Guide Everything</h2>
+<p class="section-desc" style="margin:0 auto;">These seven values are the foundation of every decision, piece of content, and relationship at NuruLife Productions.</p>
+</div>
+<div class="values-full">
+<div class="value-card fade-up"><span class="value-icon">🙏</span><div class="value-name">Faith</div><div class="value-desc">Every project is anchored in the Word of God. Faith is not a backdrop — it is the engine.</div></div>
+<div class="value-card fade-up delay-1"><span class="value-icon">⭐</span><div class="value-name">Excellence</div><div class="value-desc">We pursue the highest standards in creativity, production quality, and audience impact. Mediocrity is not an option.</div></div>
+<div class="value-card fade-up delay-2"><span class="value-icon">💡</span><div class="value-name">Creativity</div><div class="value-desc">We innovate boldly, telling stories in fresh, culturally resonant ways that surprise and inspire.</div></div>
+<div class="value-card fade-up delay-3"><span class="value-icon">🤝</span><div class="value-name">Community</div><div class="value-desc">We foster collaboration, unity, and belonging among creatives, audiences, and partners.</div></div>
+<div class="value-card fade-up"><span class="value-icon">🔄</span><div class="value-name">Transformation</div><div class="value-desc">We measure success in lives changed, mindsets shifted, and communities uplifted.</div></div>
+<div class="value-card fade-up delay-1"><span class="value-icon">🛡️</span><div class="value-name">Integrity</div><div class="value-desc">We uphold honesty, authenticity, and accountability in every endeavour — on screen and off.</div></div>
+<div class="value-card fade-up delay-2"><span class="value-icon">🌱</span><div class="value-name">Stewardship</div><div class="value-desc">We manage every resource — financial, human, and creative — with wisdom and gratitude.</div></div>
+<div class="value-card fade-up delay-3" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));border-color:rgba(242,125,22,0.3);">
+<span class="value-icon">✦</span>
+<div class="value-name" style="color:var(--white);">Our Tagline</div>
+<div class="value-desc" style="color:rgba(255,255,255,0.7);font-style:italic;font-size:15px;font-weight:600;">"Shining Light, Transforming Lives."</div>
+</div>
+</div>
+</section>
+<!-- TEAM -->
+<div class="section-full dark-section" id="team">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">The Founding Team</div>
+<h2 class="section-title text-white">Six Leaders. <span class="hl-o">One Movement.</span></h2>
+<p class="section-desc" style="color:rgba(255,255,255,0.55);margin:0 auto;">Young, passionate, faith-driven Kenyans building something that will outlast all of us.</p>
+</div>
+<div class="team-full">
+<!-- Brian -->
+<div class="team-full-card fade-up">
+<div class="tfc-visual th-1">
+<div class="tfc-avatar">BI</div>
+<div class="tfc-initials">CEO &amp; Co-Founder</div>
+</div>
+<div class="tfc-body">
+<div class="tfc-name">Brian Ingwee</div>
+<div class="tfc-title">Chief Executive Officer &amp; Co-Founder</div>
+<div class="tfc-bio">Visionary leader, scriptwriter, director, and StoryAI prototype developer. Brian is the architect of NuruLife's institutional framework — the person who sees the whole picture and translates vision into systems.</div>
+<div class="tfc-quote">"The goal is not to be popular, but to be influential."</div>
+<div class="tfc-skills"><span class="skill-tag">Scriptwriting</span><span class="skill-tag">Direction</span><span class="skill-tag">AI/Tech</span><span class="skill-tag">Strategy</span><span class="skill-tag">Leadership Training</span></div>
+<div class="tfc-edu">🎓 BSc Computer Science · Murang'a University of Technology</div>
+</div>
+</div>
+<!-- Grace -->
+<div class="team-full-card fade-up delay-1">
+<div class="tfc-visual th-2">
+<div class="tfc-avatar">GK</div>
+<div class="tfc-initials">CCO &amp; Co-Founder</div>
+</div>
+<div class="tfc-body">
+<div class="tfc-name">Grace Kanyiri</div>
+<div class="tfc-title">Chief Creative Officer &amp; Co-Founder</div>
+<div class="tfc-bio">Actor, creative writer, advocate, and discipleship champion. Grace is NuruLife's creative conscience — ensuring every story is humanly true, spiritually grounded, and culturally resonant. Her re-ignited creative calling is itself a testimony to NuruLife's mission.</div>
+<div class="tfc-quote">"Creativity is not a talent. It is a calling. And every calling has a purpose."</div>
+<div class="tfc-skills"><span class="skill-tag">Acting</span><span class="skill-tag">Creative Writing</span><span class="skill-tag">Advocacy</span><span class="skill-tag">Discipleship</span><span class="skill-tag">Administration</span></div>
+<div class="tfc-edu">🎓 BSc Criminology &amp; Security Studies · Murang'a University of Technology</div>
+</div>
+</div>
+<!-- Esther -->
+<div class="team-full-card fade-up delay-2">
+<div class="tfc-visual th-3">
+<div class="tfc-avatar">EK</div>
+<div class="tfc-initials">Head of Productions</div>
+</div>
+<div class="tfc-body">
+<div class="tfc-name">Esther Karimeri</div>
+<div class="tfc-title">Head of Productions</div>
+<div class="tfc-bio">Passionate actor and production manager with experience in several stage plays and short films. Esther turns creative vision into operational reality — the person who ensures every production is delivered with excellence and on time.</div>
+<div class="tfc-quote">"Excellence is not an accident. It is the result of intentional effort and a refusal to settle."</div>
+<div class="tfc-skills"><span class="skill-tag">Production Management</span><span class="skill-tag">Acting</span><span class="skill-tag">Logistics</span><span class="skill-tag">Scheduling</span></div>
+<div class="tfc-edu">🎓 BA Education Arts, Linguistics · (Fourth Year)</div>
+</div>
+</div>
+<!-- Sandra -->
+<div class="team-full-card fade-up delay-3">
+<div class="tfc-visual th-4">
+<div class="tfc-avatar">SM</div>
+<div class="tfc-initials">Head of Creative Arts</div>
+</div>
+<div class="tfc-body">
+<div class="tfc-name">Sandra Mutanu</div>
+<div class="tfc-title">Head of Creative Arts &amp; Talent Development</div>
+<div class="tfc-bio">Visual artist, poet, orator, and excellence champion. Sandra's IT background combined with her artistic gifts makes her uniquely suited to lead NuruLife's talent development programmes. Her keen eye for detail raises the standard of everything she touches.</div>
+<div class="tfc-quote">"Excellence is not a standard we impose. It is a standard we embody."</div>
+<div class="tfc-skills"><span class="skill-tag">Visual Art</span><span class="skill-tag">Poetry</span><span class="skill-tag">Design</span><span class="skill-tag">IT</span><span class="skill-tag">Oratory</span></div>
+<div class="tfc-edu">🎓 BSc Information Technology · (Fourth Year)</div>
+</div>
+</div>
+<!-- John -->
+<div class="team-full-card fade-up">
+<div class="tfc-visual th-5">
+<div class="tfc-avatar">JM</div>
+<div class="tfc-initials">Head of Media &amp; Tech</div>
+</div>
+<div class="tfc-body">
+<div class="tfc-name">John Mwadown</div>
+<div class="tfc-title">Head of Media &amp; Technology</div>
+<div class="tfc-bio">Cinematographer, graphic designer, journalist, and actor. John is NuruLife's technical backbone — ensuring every story is captured, crafted, and delivered with technical excellence. His journalism training gives him a storyteller's instinct for compelling visual narrative.</div>
+<div class="tfc-quote">"The camera is not just a tool. It is a witness. It sees what the eye misses."</div>
+<div class="tfc-skills"><span class="skill-tag">Cinematography</span><span class="skill-tag">Graphic Design</span><span class="skill-tag">Journalism</span><span class="skill-tag">Acting</span></div>
+<div class="tfc-edu">🎓 Degree in Journalism &amp; Digital Media · (Fourth Year)</div>
+</div>
+</div>
+<!-- David -->
+<div class="team-full-card fade-up delay-1">
+<div class="tfc-visual th-6">
+<div class="tfc-avatar">DT</div>
+<div class="tfc-initials">Head of Comms</div>
+</div>
+<div class="tfc-body">
+<div class="tfc-name">David Testimony</div>
+<div class="tfc-title">Head of Communications &amp; Publishing</div>
+<div class="tfc-bio">Manuscript writer, Swahili specialist, logistics leader, and aspiring published author. David has written multiple manuscripts with a burning desire to see them published. His Swahili specialization is a strategic asset for NuruLife's cultural reach.</div>
+<div class="tfc-quote">"Words are the most powerful weapons ever forged. Use them with precision, purpose, and love."</div>
+<div class="tfc-skills"><span class="skill-tag">Manuscript Writing</span><span class="skill-tag">Swahili</span><span class="skill-tag">Communications</span><span class="skill-tag">Logistics</span></div>
+<div class="tfc-edu">🎓 BA Education Arts (Swahili, Geography) · (Fourth Year)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FINANCIAL CHANNELS -->
+<section class="section" id="storyai">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Our Future</div>
+<h2 class="section-title">Where We're <span class="hl">Going</span></h2>
+<p class="section-desc" style="margin:0 auto;">NuruLife Productions is building ten financial channels that will make us a sustainable, diversified, and impactful organization by 2029.</p>
+</div>
+<div class="channels-grid">
+<div class="channel-card fade-up"><span class="channel-icon">🎓</span><div class="channel-name">Creative Academy</div><div class="channel-desc">Structured training for Christian creatives across 8 disciplines. Launching June–August 2027.</div><span class="channel-tag">Tier 1 · 2026</span></div>
+<div class="channel-card fade-up delay-1"><span class="channel-icon">🎙️</span><div class="channel-name">Podcast Network</div><div class="channel-desc">Multi-show faith and creativity audio network. 5 shows by 2028.</div><span class="channel-tag">Tier 1 · 2026</span></div>
+<div class="channel-card fade-up delay-2"><span class="channel-icon">🎯</span><div class="channel-name">Production Services</div><div class="channel-desc">Professional media services for churches, NGOs, and businesses.</div><span class="channel-tag">Tier 1 · 2027</span></div>
+<div class="channel-card fade-up delay-3"><span class="channel-icon">🏢</span><div class="channel-name">NuruLife Studios</div><div class="channel-desc">Dedicated creative production hub with studio, podcast booth, and co-working space.</div><span class="channel-tag">Tier 2 · 2027</span></div>
+<div class="channel-card fade-up"><span class="channel-icon">🛍️</span><div class="channel-name">Brand Store</div><div class="channel-desc">Branded merchandise — apparel, devotional journals, digital products.</div><span class="channel-tag">Tier 2 · 2028</span></div>
+<div class="channel-card fade-up delay-1"><span class="channel-icon">🤖</span><div class="channel-name">NuruLife StoryAI</div><div class="channel-desc">AI-powered filmmaking app built for African Christian creatives. Storyboard, concept art, shot list, script assistant.</div><span class="channel-tag" id="storyai">Tier 3 · 2028</span></div>
+<div class="channel-card fade-up delay-2"><span class="channel-icon">📺</span><div class="channel-name">NuruStream</div><div class="channel-desc">Africa's premier Christian streaming platform. Starting with YouTube memberships in 2027.</div><span class="channel-tag" id="nururstream">Tier 3 · 2029</span></div>
+<div class="channel-card fade-up delay-3"><span class="channel-icon">🌍</span><div class="channel-name">Academy Franchise</div><div class="channel-desc">Licensing the NuruLife Academy model to churches and schools across Kenya and East Africa.</div><span class="channel-tag">Tier 3 · 2029</span></div>
+<div class="channel-card fade-up"><span class="channel-icon">🎪</span><div class="channel-name">Events &amp; Festival</div><div class="channel-desc">Film premieres, touring productions, Creative Arts Festival, live podcast events.</div><span class="channel-tag">Tier 2 · 2027</span></div>
+</div>
+</section>
+<!-- SDG ALIGNMENT -->
+<div class="section-full dark-section">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Global Impact</div>
+<h2 class="section-title text-white">Aligned with <span class="hl-o">7 UN SDGs</span></h2>
+<p class="section-desc" style="color:rgba(255,255,255,0.55);margin:0 auto;">NuruLife Productions contributes to the United Nations Sustainable Development Goals through its programmes, productions, and organizational practices.</p>
+</div>
+<div class="sdg-grid">
+<div class="sdg-item fade-up"><span class="sdg-num">SDG 3</span><span class="sdg-label">Good Health &amp; Well-being</span></div>
+<div class="sdg-item fade-up delay-1"><span class="sdg-num">SDG 4</span><span class="sdg-label">Quality Education</span></div>
+<div class="sdg-item fade-up delay-2"><span class="sdg-num">SDG 5</span><span class="sdg-label">Gender Equality</span></div>
+<div class="sdg-item fade-up delay-3"><span class="sdg-num">SDG 8</span><span class="sdg-label">Decent Work &amp; Economic Growth</span></div>
+<div class="sdg-item fade-up"><span class="sdg-num">SDG 10</span><span class="sdg-label">Reduced Inequalities</span></div>
+<div class="sdg-item fade-up delay-1"><span class="sdg-num">SDG 16</span><span class="sdg-label">Peace, Justice &amp; Strong Institutions</span></div>
+<div class="sdg-item fade-up delay-2"><span class="sdg-num">SDG 17</span><span class="sdg-label">Partnerships for the Goals</span></div>
+<div class="sdg-item fade-up delay-3" style="background:rgba(242,125,22,0.1);border-color:rgba(242,125,22,0.3);"><span class="sdg-num" style="font-size:20px;">Matthew 5:14</span><span class="sdg-label">Our Ultimate Foundation</span></div>
+</div>
+</div>
+</div>
+<div class="newsletter-strip"><div class="newsletter-inner"><div class="newsletter-text"><h3>Stay in the Light</h3><p>Get updates on productions, fellowship openings, and NuruLife news.</p></div><form class="newsletter-form" onsubmit="return false;"><input placeholder="Your email address" type="email"/><button type="submit">Subscribe</button></form></div></div>
+<footer><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="fb-logo">NURU<span>LIFE</span> PRODUCTIONS</div><div class="fb-tag">Shining Light · Transforming Lives</div><div class="fb-desc">A Kenyan Christian media organization producing transformative films, stage productions, podcasts, and creative arts content.</div><div class="fb-scripture">"You are the light of the world." — Matthew 5:14</div><div class="footer-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a><a href="mailto:nurulifeproduction@gmail.com">✉️</a></div></div><div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="productions.html">Productions</a></li><li><a href="fellowship.html">Fellowship</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-col"><h4>Productions</h4><ul><li><a href="productions.html">Beneath the Silence</a></li><li><a href="productions.html">I AM INNOCENT</a></li><li><a href="productions.html">NuruLife Conversations</a></li><li><a href="productions.html">Documentary 2028</a></li></ul></div><div class="footer-col"><h4>Get Involved</h4><ul><li><a href="fellowship.html">Join the Fellowship</a></li><li><a href="contact.html">Partner With Us</a></li><li><a href="contact.html">Sponsor a Production</a></li><li><a href="mailto:nurulifeproduction@gmail.com">Email Us</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 <span class="hl">NuruLife Productions</span>. All rights reserved. Brand by <span class="hl">Ingweplex</span>.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></footer>
+<button id="back-to-top">↑</button>
+<a href="https://wa.me/254000000000" id="whatsapp-btn" target="_blank">💬</a>
+<script src="js/main.js"></script>
+</body>
+</html>

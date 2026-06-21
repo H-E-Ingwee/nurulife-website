@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NuruLife Productions | Shining Light, Transforming Lives</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --maroon: #730E20;
+      --orange: #F27D16;
+      --blue: #032940;
+      --white: #ffffff;
+      --light: #f8f4f4;
+      --gray: #333333;
+      --lgray: #666666;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--gray); background: var(--white); overflow-x: hidden; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--blue); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(3,41,64,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--orange);
+      transition: all 0.3s;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 44px; height: 44px; background: var(--maroon);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--orange); font-size: 20px;
+      border: 2px solid var(--orange);
+    }
+    .nav-logo-text { font-family: 'Montserrat', sans-serif; }
+    .nav-logo-text .brand { font-weight: 900; color: var(--white); font-size: 16px; letter-spacing: 1px; }
+    .nav-logo-text .sub { font-weight: 300; color: var(--orange); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange); color: var(--white); padding: 10px 24px;
+      border-radius: 4px; font-weight: 700; font-size: 13px; letter-spacing: 1px;
+      text-decoration: none; text-transform: uppercase; transition: all 0.3s;
+    }
+    .nav-cta:hover { background: var(--maroon); transform: translateY(-2px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; position: relative; display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--blue) 0%, #041f33 40%, #0a0a0a 100%);
+      overflow: hidden;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, var(--orange) 0, var(--orange) 1px, transparent 0, transparent 50%);
+      background-size: 30px 30px;
+    }
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(242,125,22,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -200px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(115,14,32,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-content {
+      position: relative; z-index: 2; max-width: 1200px; margin: 0 auto;
+      padding: 120px 60px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(242,125,22,0.15); border: 1px solid rgba(242,125,22,0.4);
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+    }
+    .hero-badge span { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .hero-badge::before { content: '✦'; color: var(--orange); font-size: 10px; }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: clamp(42px, 5vw, 68px); line-height: 1.05;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .hero-title .accent { color: var(--orange); display: block; }
+    .hero-title .accent2 { color: var(--maroon); }
+    .hero-scripture {
+      font-size: 13px; color: rgba(255,255,255,0.5); font-style: italic;
+      margin-bottom: 24px; letter-spacing: 0.5px;
+    }
+    .hero-desc {
+      font-size: 17px; color: rgba(255,255,255,0.75); line-height: 1.8;
+      margin-bottom: 40px; font-weight: 300;
+    }
+    .hero-desc strong { color: var(--orange); font-weight: 600; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: var(--white); padding: 16px 36px;
+      border-radius: 4px; font-weight: 700; font-size: 14px; letter-spacing: 1px;
+      text-decoration: none; text-transform: uppercase; transition: all 0.3s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--maroon); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(242,125,22,0.3); }
+    .btn-secondary {
+      background: transparent; color: var(--white); padding: 16px 36px;
+      border-radius: 4px; font-weight: 700; font-size: 14px; letter-spacing: 1px;
+      text-decoration: none; text-transform: uppercase; transition: all 0.3s;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-3px); }
+    .hero-stats { display: flex; gap: 40px; margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 32px; color: var(--orange); display: block; }
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Hero Visual */
+    .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+    .hero-logo-display {
+      width: 320px; height: 320px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-logo-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(242,125,22,0.2);
+      animation: spin-slow 20s linear infinite;
+    }
+    .ring1 { width: 320px; height: 320px; }
+    .ring2 { width: 260px; height: 260px; border-color: rgba(115,14,32,0.3); animation-direction: reverse; animation-duration: 15s; }
+    .ring3 { width: 200px; height: 200px; border-color: rgba(242,125,22,0.4); }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero-logo-center {
+      width: 160px; height: 160px; background: linear-gradient(135deg, var(--maroon), #a01428);
+      border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 3px solid var(--orange); box-shadow: 0 0 60px rgba(242,125,22,0.3);
+      z-index: 2; position: relative;
+    }
+    .hero-logo-nuru { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: var(--white); line-height: 1; }
+    .hero-logo-life { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 14px; color: var(--orange); letter-spacing: 4px; }
+    .hero-logo-prod { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 8px; color: rgba(255,255,255,0.6); letter-spacing: 3px; margin-top: 2px; }
+    .orbit-dot {
+      position: absolute; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--orange); box-shadow: 0 0 12px var(--orange);
+    }
+    .orbit-dot:nth-child(1) { top: 10px; left: 50%; transform: translateX(-50%); }
+    .orbit-dot:nth-child(2) { bottom: 10px; left: 50%; transform: translateX(-50%); background: var(--maroon); box-shadow: 0 0 12px var(--maroon); }
+    .orbit-dot:nth-child(3) { left: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.6); box-shadow: none; width: 8px; height: 8px; }
+    .orbit-dot:nth-child(4) { right: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.6); box-shadow: none; width: 8px; height: 8px; }
+    .hero-floating-cards {
+      position: absolute; width: 100%; height: 100%;
+    }
+    .float-card {
+      position: absolute; background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px 16px;
+      font-size: 12px; color: var(--white); white-space: nowrap;
+    }
+    .float-card .fc-icon { font-size: 18px; margin-bottom: 4px; display: block; }
+    .float-card .fc-label { color: rgba(255,255,255,0.6); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .float-card .fc-val { font-weight: 700; color: var(--orange); font-size: 14px; }
+    .fc1 { top: 20px; right: -20px; animation: float1 4s ease-in-out infinite; }
+    .fc2 { bottom: 40px; left: -30px; animation: float2 5s ease-in-out infinite; }
+    .fc3 { top: 50%; right: -40px; transform: translateY(-50%); animation: float1 6s ease-in-out infinite; }
+    @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+    .section-full { max-width: 100%; padding: 100px 0; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--orange); font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .section-tag::before { content: ''; width: 30px; height: 2px; background: var(--orange); }
+    .section-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: clamp(32px, 4vw, 52px); line-height: 1.1;
+      color: var(--blue); margin-bottom: 20px;
+    }
+    .section-title .hl { color: var(--maroon); }
+    .section-desc { font-size: 17px; color: var(--lgray); line-height: 1.8; max-width: 600px; }
+
+    /* ── ABOUT ── */
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img-stack { position: relative; height: 480px; }
+    .about-card-main {
+      position: absolute; top: 0; left: 0; right: 60px; bottom: 60px;
+      background: linear-gradient(135deg, var(--blue), #041f33);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      border: 2px solid rgba(242,125,22,0.3);
+      overflow: hidden;
+    }
+    .about-card-main::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(242,125,22,0.03) 0, rgba(242,125,22,0.03) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .about-inner-content { text-align: center; z-index: 1; padding: 40px; }
+    .about-big-text { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 80px; color: rgba(242,125,22,0.15); line-height: 1; }
+    .about-scripture-display { font-size: 15px; color: rgba(255,255,255,0.7); font-style: italic; line-height: 1.8; }
+    .about-scripture-ref { color: var(--orange); font-weight: 700; font-size: 13px; margin-top: 8px; display: block; }
+    .about-card-accent {
+      position: absolute; bottom: 0; right: 0; width: 200px; height: 200px;
+      background: var(--maroon); border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 2px solid rgba(242,125,22,0.4);
+    }
+    .about-card-accent .big-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 52px; color: var(--orange); }
+    .about-card-accent .big-label { font-size: 12px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+    .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .value-chip {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 8px;
+      background: var(--light); border-left: 3px solid var(--orange);
+    }
+    .value-chip .vc-icon { font-size: 20px; }
+    .value-chip .vc-name { font-weight: 700; font-size: 13px; color: var(--blue); }
+
+    /* ── WHAT WE DO ── */
+    .wwd-bg { background: linear-gradient(135deg, var(--blue) 0%, #041f33 100%); }
+    .wwd-inner { max-width: 1200px; margin: 0 auto; padding: 100px 60px; }
+    .wwd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .wwd-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 36px 28px; transition: all 0.4s; position: relative; overflow: hidden;
+    }
+    .wwd-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--maroon), var(--orange));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+    }
+    .wwd-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-8px); border-color: rgba(242,125,22,0.3); }
+    .wwd-card:hover::before { transform: scaleX(1); }
+    .wwd-icon {
+      width: 60px; height: 60px; border-radius: 12px;
+      background: rgba(242,125,22,0.15); display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin-bottom: 24px; border: 1px solid rgba(242,125,22,0.3);
+    }
+    .wwd-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; color: var(--white); margin-bottom: 12px; }
+    .wwd-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .wwd-tag { display: inline-block; margin-top: 16px; padding: 4px 12px; background: rgba(242,125,22,0.15); border-radius: 20px; font-size: 11px; color: var(--orange); font-weight: 600; letter-spacing: 1px; }
+
+    /* ── PRODUCTIONS ── */
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 60px; }
+    .prod-card {
+      border-radius: 16px; overflow: hidden; position: relative;
+      background: var(--blue); border: 1px solid rgba(242,125,22,0.2);
+      transition: all 0.4s; cursor: pointer;
+    }
+    .prod-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.3); border-color: var(--orange); }
+    .prod-card-visual {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .prod-card-visual.bts { background: linear-gradient(135deg, #1a0a0f, var(--maroon)); }
+    .prod-card-visual.iai { background: linear-gradient(135deg, #0a1a2a, var(--blue)); }
+    .prod-card-visual.pod { background: linear-gradient(135deg, #1a0f00, #4a2800); }
+    .prod-card-visual.doc { background: linear-gradient(135deg, #0a1a0a, #1a3a1a); }
+    .prod-visual-icon { font-size: 64px; opacity: 0.3; }
+    .prod-visual-overlay {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 0, transparent 30px);
+    }
+    .prod-badge {
+      position: absolute; top: 16px; right: 16px;
+      padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    }
+    .badge-live { background: rgba(242,125,22,0.9); color: var(--white); }
+    .badge-coming { background: rgba(255,255,255,0.15); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+    .badge-ongoing { background: rgba(46,125,50,0.9); color: var(--white); }
+    .prod-info { padding: 24px 28px; }
+    .prod-year { font-size: 11px; color: var(--orange); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .prod-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--white); margin-bottom: 10px; }
+    .prod-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+    .prod-meta { display: flex; gap: 16px; margin-top: 16px; }
+    .prod-meta-item { font-size: 11px; color: rgba(255,255,255,0.4); display: flex; align-items: center; gap: 4px; }
+
+    /* ── TEAM ── */
+    .team-bg { background: var(--light); }
+    .team-inner { max-width: 1200px; margin: 0 auto; padding: 100px 60px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+    .team-card {
+      background: var(--white); border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06); transition: all 0.4s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.12); border-color: var(--orange); }
+    .team-card-header {
+      height: 120px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .tc-h1 { background: linear-gradient(135deg, var(--maroon), #a01428); }
+    .tc-h2 { background: linear-gradient(135deg, var(--blue), #041f33); }
+    .tc-h3 { background: linear-gradient(135deg, #2d1a00, #6b3d00); }
+    .tc-h4 { background: linear-gradient(135deg, #1a0a2a, #3d1a5a); }
+    .tc-h5 { background: linear-gradient(135deg, #0a1a0a, #1a3a1a); }
+    .tc-h6 { background: linear-gradient(135deg, #1a1a0a, #3a3a0a); }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: var(--white);
+      position: relative; z-index: 1;
+    }
+    .team-card-body { padding: 24px; }
+    .team-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+    .team-title { font-size: 12px; color: var(--orange); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+    .team-bio { font-size: 13px; color: var(--lgray); line-height: 1.7; margin-bottom: 16px; }
+    .team-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag { padding: 3px 10px; background: var(--light); border-radius: 20px; font-size: 11px; color: var(--blue); font-weight: 600; }
+
+    /* ── FELLOWSHIP ── */
+    .fellowship-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .fellowship-steps { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .f-step { display: flex; gap: 20px; align-items: flex-start; }
+    .f-step-num {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--maroon); display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; color: var(--white);
+      border: 2px solid var(--orange);
+    }
+    .f-step-content h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--blue); margin-bottom: 6px; }
+    .f-step-content p { font-size: 14px; color: var(--lgray); line-height: 1.7; }
+    .fellowship-visual {
+      background: linear-gradient(135deg, var(--blue), #041f33);
+      border-radius: 20px; padding: 48px; border: 2px solid rgba(242,125,22,0.3);
+      position: relative; overflow: hidden;
+    }
+    .fellowship-visual::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(242,125,22,0.03) 0, rgba(242,125,22,0.03) 1px, transparent 0, transparent 30px);
+    }
+    .fv-content { position: relative; z-index: 1; }
+    .fv-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: var(--white); margin-bottom: 8px; }
+    .fv-sub { color: var(--orange); font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+    .fv-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .fv-stat { text-align: center; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+    .fv-stat-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 36px; color: var(--orange); display: block; }
+    .fv-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+    .fv-disciplines { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .fv-disc { padding: 6px 14px; background: rgba(242,125,22,0.15); border: 1px solid rgba(242,125,22,0.3); border-radius: 20px; font-size: 12px; color: var(--orange); font-weight: 600; }
+
+    /* ── IMPACT ── */
+    .impact-bg { background: linear-gradient(135deg, var(--maroon) 0%, #a01428 100%); }
+    .impact-inner { max-width: 1200px; margin: 0 auto; padding: 100px 60px; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 60px; }
+    .impact-card { text-align: center; padding: 40px 20px; }
+    .impact-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+    .impact-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 48px; color: var(--white); display: block; line-height: 1; }
+    .impact-label { font-size: 13px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
+    .impact-divider { width: 40px; height: 2px; background: var(--orange); margin: 12px auto; }
+
+    /* ── PARTNERS ── */
+    .partners-strip {
+      background: var(--light); padding: 60px;
+      display: flex; align-items: center; justify-content: center; gap: 60px; flex-wrap: wrap;
+    }
+    .partner-item { text-align: center; opacity: 0.5; transition: opacity 0.3s; }
+    .partner-item:hover { opacity: 1; }
+    .partner-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; }
+    .partner-type { font-size: 11px; color: var(--lgray); }
+
+    /* ── CONTACT ── */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-info { }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+    .contact-icon { width: 48px; height: 48px; border-radius: 10px; background: var(--maroon); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .contact-label { font-size: 11px; color: var(--orange); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-val { font-size: 15px; color: var(--blue); font-weight: 600; }
+    .contact-form { background: var(--light); border-radius: 16px; padding: 40px; border: 1px solid rgba(0,0,0,0.06); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 14px 16px; border: 2px solid rgba(0,0,0,0.08);
+      border-radius: 8px; font-family: 'Open Sans', sans-serif; font-size: 14px; color: var(--gray);
+      background: var(--white); transition: border-color 0.3s; outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--orange); }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      width: 100%; padding: 16px; background: var(--maroon); color: var(--white);
+      border: none; border-radius: 8px; font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .form-submit:hover { background: var(--orange); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue); padding: 80px 60px 40px;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+    .footer-brand .fb-logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 24px; color: var(--white); margin-bottom: 4px; }
+    .footer-brand .fb-logo span { color: var(--orange); }
+    .footer-brand .fb-tag { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-brand .fb-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 24px; }
+    .footer-brand .fb-scripture { font-size: 12px; color: var(--orange); font-style: italic; }
+    .footer-col h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: var(--white); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .footer-bottom .fb-orange { color: var(--orange); }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: all 0.3s;
+    }
+    .social-link:hover { background: var(--orange); color: var(--white); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-left { opacity: 0; transform: translateX(-40px); transition: all 0.7s ease; }
+    .fade-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-right { opacity: 0; transform: translateX(40px); transition: all 0.7s ease; }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero-content { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .hero-visual { display: none; }
+      section { padding: 60px 24px; }
+      .about-wrap, .fellowship-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .wwd-grid, .team-grid { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .wwd-inner, .impact-inner, .team-inner { padding: 60px 24px; }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+    }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announce-bar {
+      background: var(--maroon); padding: 10px 60px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font-size: 13px; color: var(--white);
+    }
+    .announce-bar strong { color: var(--orange); }
+    .announce-bar a { color: var(--white); text-decoration: underline; }
+  </style>
+</head>
+<body>
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+    🎬 <strong>Beneath the Silence</strong> — Debut film premieres <strong>March 2027</strong> &nbsp;·&nbsp; 🎙️ Podcast launches <strong>September 2026</strong>  
+    <a href="#productions">Learn More →</a>
+</div>
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="#">
+<div class="nav-logo-icon">NL</div>
+<div class="nav-logo-text">
+<div class="brand">NURULIFE</div>
+<div class="sub">Productions</div>
+</div>
+</a>
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#what-we-do">What We Do</a></li>
+<li><a href="#productions">Productions</a></li>
+<li><a href="#team">Team</a></li>
+<li><a href="#fellowship">Fellowship</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<a class="nav-cta" href="#contact">Partner With Us</a>
+</nav>
+<!-- HERO -->
+<div class="hero">
+<div class="hero-bg-pattern"></div>
+<div class="hero-glow"></div>
+<div class="hero-glow2"></div>
+<div class="hero-content">
+<div class="hero-text">
+<div class="hero-badge"><span>Nairobi, Kenya · Est. 2023</span></div>
+<h1 class="hero-title">
+          Shining
+          <span class="accent">Light.</span>
+<span>Transforming <span class="accent2">Lives.</span></span>
+</h1>
+<p class="hero-scripture">Matthew 5:14–16 · "You are the light of the world."</p>
+<p class="hero-desc">
+          NuruLife Productions is a <strong>Kenyan Christian media movement</strong> built on a Three-Pillar Hybrid Model: Transformative Content Production, the NuruLife Creative Academy, and Technology &amp; Platform Innovation — all grounded in African culture and biblical truth.
+        </p>
+<div class="hero-actions">
+<a class="btn-primary" href="#productions">🎬 Our Productions</a>
+<a class="btn-secondary" href="#fellowship">✦ Join the Fellowship</a>
+</div>
+<div class="hero-stats">
+<div class="stat-item">
+<span class="stat-num">2023</span>
+<span class="stat-label">Founded, Nairobi</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">6</span>
+<span class="stat-label">Founders</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">200+</span>
+<span class="stat-label">Creatives by 2029</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">100K+</span>
+<span class="stat-label">Audience Target</span>
+</div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-logo-display">
+<div class="hero-logo-ring ring1"></div>
+<div class="hero-logo-ring ring2"></div>
+<div class="hero-logo-ring ring3">
+<div class="orbit-dot"></div>
+<div class="orbit-dot"></div>
+<div class="orbit-dot"></div>
+<div class="orbit-dot"></div>
+</div>
+<div class="hero-logo-center">
+<span class="hero-logo-nuru">NURU</span>
+<span class="hero-logo-life">LIFE</span>
+<span class="hero-logo-prod">PRODUCTIONS</span>
+</div>
+</div>
+<div class="hero-floating-cards">
+<div class="float-card fc1">
+<span class="fc-icon">🎬</span>
+<div class="fc-label">Debut Film</div>
+<div class="fc-val">Beneath the Silence</div>
+</div>
+<div class="float-card fc2">
+<span class="fc-icon">🎙️</span>
+<div class="fc-label">Podcast Launch</div>
+<div class="fc-val">September 2026</div>
+</div>
+<div class="float-card fc3">
+<span class="fc-icon">✦</span>
+<div class="fc-label">Fellowship</div>
+<div class="fc-val">Cohort 1 Open</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ABOUT -->
+<section id="about">
+<div class="about-wrap">
+<div class="about-visual fade-left">
+<div class="about-img-stack">
+<div class="about-card-main">
+<div class="about-inner-content">
+<div class="about-big-text">NURU</div>
+<p class="about-scripture-display">
+                "You are the light of the world.<br/>A city set on a hill cannot be hidden.<br/>Let your light shine before others."
+              </p>
+<span class="about-scripture-ref">— Matthew 5:14–16</span>
+</div>
+</div>
+<div class="about-card-accent">
+<span class="big-num">2026</span>
+<span class="big-label">Foundation<br/>Year</span>
+</div>
+</div>
+</div>
+<div class="about-content fade-right">
+<div class="section-tag">Our Story</div>
+<h2 class="section-title">Born to <span class="hl">Shine Light</span> Through Story</h2>
+<p class="section-desc">
+          Founded in 2023 by Brian Ingwee and Grace Kanyiri, NuruLife Productions was born from a conviction: that Kenya's 85%+ Christian population deserves media that is both excellent and transformative. NuruLife exists to close the 4-Gap Crisis in African Christian media — the Quality Gap, Relevance Gap, Talent Development Gap, and Platform Gap.
+        </p>
+<p class="section-desc" style="margin-top:16px;">
+<em>"Nuru"</em> — Swahili for <em>"light"</em> — captures our purpose: to radiate the light of Christ through every story, every training session, and every creative act.
+        </p>
+<div class="about-values">
+<div class="value-chip"><span class="vc-icon">🙏</span><span class="vc-name">Faith</span></div>
+<div class="value-chip"><span class="vc-icon">⭐</span><span class="vc-name">Excellence</span></div>
+<div class="value-chip"><span class="vc-icon">💡</span><span class="vc-name">Creativity</span></div>
+<div class="value-chip"><span class="vc-icon">🤝</span><span class="vc-name">Community</span></div>
+<div class="value-chip"><span class="vc-icon">🔄</span><span class="vc-name">Transformation</span></div>
+<div class="value-chip"><span class="vc-icon">🛡️</span><span class="vc-name">Integrity</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- WHAT WE DO -->
+<div class="section-full wwd-bg" id="what-we-do">
+<div class="wwd-inner">
+<div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 0;">
+<div class="section-tag" style="justify-content:center; color:var(--orange);">What We Do</div>
+<h2 class="section-title" style="color:var(--white);">Three-Pillar Hybrid Model. <span style="color:var(--orange);">One Mission.</span></h2>
+<p class="section-desc" style="color:rgba(255,255,255,0.6); margin:0 auto;">
+          NuruLife Productions operates through a unique Three-Pillar Hybrid Model — each pillar addresses specific gaps in African Christian media, generates revenue, and reinforces the other two pillars.
+        </p>
+</div>
+<div class="wwd-grid">
+<div class="wwd-card fade-up">
+<div class="wwd-icon">🎬</div>
+<div class="wwd-title">Media Production</div>
+<div class="wwd-desc">Biblically grounded, culturally modern films, stage plays, podcasts, and documentaries. Addresses the Quality Gap and Relevance Gap in African Christian media. Flagship: Beneath the Silence (March 2027).</div>
+<span class="wwd-tag">Films · Stage · Podcast · Documentary</span>
+</div>
+<div class="wwd-card fade-up" style="transition-delay:0.1s">
+<div class="wwd-icon">🎓</div>
+<div class="wwd-title">Creative Academy</div>
+<div class="wwd-desc">The NuruLife Creative Fellowship — a structured, faith-aligned training programme that identifies, equips, and launches emerging Christian creatives across 8 disciplines.</div>
+<span class="wwd-tag">Fellowship · Workshops · Mentorship</span>
+</div>
+<div class="wwd-card fade-up" style="transition-delay:0.2s">
+<div class="wwd-icon">🎯</div>
+<div class="wwd-title">Production Services</div>
+<div class="wwd-desc">Professional video production, photography, podcast production, and content creation for churches, NGOs, and businesses — excellence in every frame, purpose in every project.</div>
+<span class="wwd-tag">Video · Photography · Podcast · Content</span>
+</div>
+<div class="wwd-card fade-up" style="transition-delay:0.3s">
+<div class="wwd-icon">🤖</div>
+<div class="wwd-title">NuruLife StoryAI</div>
+<div class="wwd-desc">The world's first faith-aligned, African-specific AI filmmaking tool. MVP already developed by Brian Ingwee (BSc CS). Commercial launch: January–March 2027. 7 core features including African Style Library and Biblical Narrative Framework.</div>
+<span class="wwd-tag">AI · Technology · Innovation · 2028</span>
+</div>
+<div class="wwd-card fade-up" style="transition-delay:0.4s">
+<div class="wwd-icon">📺</div>
+<div class="wwd-title">NuruStream</div>
+<div class="wwd-desc">Africa's premier Christian streaming platform — faith-inspired content, on demand, anywhere. Starting with YouTube memberships in 2027, growing to a full platform by 2029.</div>
+<span class="wwd-tag">Streaming · Digital · 2027+</span>
+</div>
+<div class="wwd-card fade-up" style="transition-delay:0.5s">
+<div class="wwd-icon">🌍</div>
+<div class="wwd-title">Academy Franchise</div>
+<div class="wwd-desc">Licensing the NuruLife Creative Academy model to churches, schools, and organizations across Kenya and East Africa — one Academy, a thousand locations, one mission.</div>
+<span class="wwd-tag">Franchise · Scale · 2029+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- PRODUCTIONS -->
+<section id="productions">
+<div class="section-tag">Our Work</div>
+<h2 class="section-title">Flagship <span class="hl">Productions</span></h2>
+<p class="section-desc">Stories that move you. Truth that anchors you. Every production is a declaration that Christian media can be excellent, relevant, and transformative.</p>
+<div class="prod-grid">
+<div class="prod-card fade-up">
+<div class="prod-card-visual bts">
+<div class="prod-visual-overlay"></div>
+<span class="prod-visual-icon">🎬</span>
+<span class="prod-badge badge-live">In Production</span>
+</div>
+<div class="prod-info">
+<div class="prod-year">Short Film · 2026–2027</div>
+<div class="prod-name">Beneath the Silence</div>
+<div class="prod-desc">A powerful short film exploring mental health, faith, and community among young Kenyans. First staged at MUT on 23rd March 2026 — NuruLife's first major public production. Pre-production: Aug–Oct 2026. Production: Nov–Dec 2026. Premiere: March 2027.</div>
+<div class="prod-meta">
+<span class="prod-meta-item">🎭 Drama</span>
+<span class="prod-meta-item">📍 Nairobi, Kenya</span>
+<span class="prod-meta-item">🗓️ Premiere: March 2027</span>
+</div>
+</div>
+</div>
+<div class="prod-card fade-up" style="transition-delay:0.1s">
+<div class="prod-card-visual iai">
+<div class="prod-visual-overlay"></div>
+<span class="prod-visual-icon">🎭</span>
+<span class="prod-badge badge-coming">Coming 2027</span>
+</div>
+<div class="prod-info">
+<div class="prod-year">Stage Production · 2027</div>
+<div class="prod-name">I AM INNOCENT</div>
+<div class="prod-desc">A gripping multi-venue touring stage play addressing themes of justice, redemption, and the power of truth. Touring universities, churches, and community halls across Kenya — August to September 2027.</div>
+<div class="prod-meta">
+<span class="prod-meta-item">⚖️ Justice &amp; Redemption</span>
+<span class="prod-meta-item">🗺️ Multi-Venue Tour</span>
+<span class="prod-meta-item">🗓️ Aug–Sep 2027</span>
+</div>
+</div>
+</div>
+<div class="prod-card fade-up" style="transition-delay:0.2s">
+<div class="prod-card-visual pod">
+<div class="prod-visual-overlay"></div>
+<span class="prod-visual-icon">🎙️</span>
+<span class="prod-badge badge-ongoing">Launching Aug 2026</span>
+</div>
+<div class="prod-info">
+<div class="prod-year">Podcast Network · 2026–2029</div>
+<div class="prod-name">NuruLife Conversations</div>
+<div class="prod-desc">Our flagship monthly podcast exploring faith, creativity, culture, and purpose. Launching <strong>September 2026</strong>. Growing into a 5-show network by 2028. Target: 36 episodes by 2029. Available on Spotify, Apple Podcasts, and YouTube.</div>
+<div class="prod-meta">
+<span class="prod-meta-item">🎧 Monthly</span>
+<span class="prod-meta-item">📱 All Platforms</span>
+<span class="prod-meta-item">🗓️ Aug 2026</span>
+</div>
+</div>
+</div>
+<div class="prod-card fade-up" style="transition-delay:0.3s">
+<div class="prod-card-visual doc">
+<div class="prod-visual-overlay"></div>
+<span class="prod-visual-icon">📽️</span>
+<span class="prod-badge badge-coming">Coming 2028</span>
+</div>
+<div class="prod-info">
+<div class="prod-year">Documentary · 2028</div>
+<div class="prod-name">Faith &amp; Social Transformation</div>
+<div class="prod-desc">An in-depth documentary exploring real stories of community transformation driven by faith, creativity, and resilience in Kenya. Distributed through digital platforms and development organization networks.</div>
+<div class="prod-meta">
+<span class="prod-meta-item">🌍 Social Impact</span>
+<span class="prod-meta-item">📡 Digital Distribution</span>
+<span class="prod-meta-item">🗓️ 2028</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TEAM -->
+<div class="section-full team-bg" id="team">
+<div class="team-inner">
+<div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 0;">
+<div class="section-tag" style="justify-content:center;">The Founders</div>
+<h2 class="section-title">Meet the <span class="hl">Leadership Team</span></h2>
+<p class="section-desc" style="margin:0 auto;">Six passionate, faith-driven young Kenyans building a movement. Each one a specialist. Together, unstoppable.</p>
+</div>
+<div class="team-grid">
+<div class="team-card fade-up">
+<div class="team-card-header tc-h1">
+<div class="team-avatar">BI</div>
+</div>
+<div class="team-card-body">
+<div class="team-name">Brian Ingwee</div>
+<div class="team-title">Chief Executive Officer &amp; Co-Founder</div>
+<div class="team-bio">CEO &amp; Co-Founder. BSc Computer Science, Murang'a University of Technology. Scriptwriter, director, and developer of the StoryAI MVP (his fourth-year CS project). Architect of NuruLife's institutional framework and Three-Pillar Hybrid Model.</div>
+<div class="team-skills">
+<span class="skill-tag">Scriptwriting</span>
+<span class="skill-tag">Direction</span>
+<span class="skill-tag">AI/Tech</span>
+<span class="skill-tag">Strategy</span>
+</div>
+</div>
+</div>
+<div class="team-card fade-up" style="transition-delay:0.1s">
+<div class="team-card-header tc-h2">
+<div class="team-avatar">GK</div>
+</div>
+<div class="team-card-body">
+<div class="team-name">Grace Kanyiri</div>
+<div class="team-title">Chief Creative Officer &amp; Co-Founder</div>
+<div class="team-bio">Actor, creative writer, advocate, and discipleship champion. BSc Criminology &amp; Security Studies. Her re-ignited creative calling drives NuruLife's creative conscience and storytelling soul.</div>
+<div class="team-skills">
+<span class="skill-tag">Acting</span>
+<span class="skill-tag">Writing</span>
+<span class="skill-tag">Advocacy</span>
+<span class="skill-tag">Discipleship</span>
+</div>
+</div>
+</div>
+<div class="team-card fade-up" style="transition-delay:0.2s">
+<div class="team-card-header tc-h3">
+<div class="team-avatar">EK</div>
+</div>
+<div class="team-card-body">
+<div class="team-name">Esther Karimeri</div>
+<div class="team-title">Head of Productions</div>
+<div class="team-bio">Head of Productions. BA Education Arts, Linguistics. Passionate actor with stage and film experience. Turns creative vision into operational reality — from pre-production planning to on-set management.</div>
+<div class="team-skills">
+<span class="skill-tag">Production</span>
+<span class="skill-tag">Acting</span>
+<span class="skill-tag">Logistics</span>
+<span class="skill-tag">Education</span>
+</div>
+</div>
+</div>
+<div class="team-card fade-up" style="transition-delay:0.3s">
+<div class="team-card-header tc-h4">
+<div class="team-avatar">SM</div>
+</div>
+<div class="team-card-body">
+<div class="team-name">Sandra Mutanu</div>
+<div class="team-title">Head of Creative Arts &amp; Talent Development</div>
+<div class="team-bio">Visual artist, poet, orator, and excellence champion. BSc Information Technology. Keen eye for detail and design. Passionate about raising the standard of Christian creative expression.</div>
+<div class="team-skills">
+<span class="skill-tag">Visual Art</span>
+<span class="skill-tag">Poetry</span>
+<span class="skill-tag">Design</span>
+<span class="skill-tag">IT</span>
+</div>
+</div>
+</div>
+<div class="team-card fade-up" style="transition-delay:0.4s">
+<div class="team-card-header tc-h5">
+<div class="team-avatar">JM</div>
+</div>
+<div class="team-card-body">
+<div class="team-name">John Mwadown</div>
+<div class="team-title">Head of Media &amp; Technology</div>
+<div class="team-bio">Cinematographer, graphic designer, journalist, and actor. Degree in Journalism &amp; Digital Media. Natural media presence and technical passion. NuruLife's visual storytelling backbone.</div>
+<div class="team-skills">
+<span class="skill-tag">Camera</span>
+<span class="skill-tag">Design</span>
+<span class="skill-tag">Journalism</span>
+<span class="skill-tag">Acting</span>
+</div>
+</div>
+</div>
+<div class="team-card fade-up" style="transition-delay:0.5s">
+<div class="team-card-header tc-h6">
+<div class="team-avatar">DT</div>
+</div>
+<div class="team-card-body">
+<div class="team-name">David Testimony</div>
+<div class="team-title">Head of Communications &amp; Publishing</div>
+<div class="team-bio">Manuscript writer, Swahili specialist, logistics leader, and aspiring published author. BA Education Arts (Swahili, Geography). Words are his weapon; impact is his goal.</div>
+<div class="team-skills">
+<span class="skill-tag">Writing</span>
+<span class="skill-tag">Swahili</span>
+<span class="skill-tag">Comms</span>
+<span class="skill-tag">Publishing</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FELLOWSHIP -->
+<section id="fellowship">
+<div class="fellowship-wrap">
+<div class="fade-left">
+<div class="section-tag">Creative Fellowship</div>
+<h2 class="section-title">Your Gift Has a <span class="hl">Purpose.</span><br/>Let It Shine. <span style="font-size:18px;color:var(--orange);">Official Launch: June–August 2027</span></h2>
+<p class="section-desc">The NuruLife Creative Academy is a structured, faith-aligned training platform launching June–August 2027. The Creative Fellowship is our flagship 6-month cohort programme covering 8 disciplines — from scriptwriting to cinematography to marketing — all grounded in biblical truth.</p>
+<div class="fellowship-steps">
+<div class="f-step">
+<div class="f-step-num">1</div>
+<div class="f-step-content">
+<h4>Apply &amp; Be Selected</h4>
+<p>Submit your application and share your creative story. We're looking for passion, faith, and a willingness to grow — not perfection.</p>
+</div>
+</div>
+<div class="f-step">
+<div class="f-step-num">2</div>
+<div class="f-step-content">
+<h4>Train Across 8 Disciplines</h4>
+<p>24+ hours of structured training in scriptwriting, directing, acting, cinematography, editing, sound, marketing, and faith leadership.</p>
+</div>
+</div>
+<div class="f-step">
+<div class="f-step-num">3</div>
+<div class="f-step-content">
+<h4>Work on Real Productions</h4>
+<p>Get hands-on experience on NuruLife's own productions. Build a professional portfolio. Work alongside experienced mentors.</p>
+</div>
+</div>
+<div class="f-step">
+<div class="f-step-num">4</div>
+<div class="f-step-content">
+<h4>Graduate &amp; Join the Network</h4>
+<p>Receive your NuruLife Certificate of Completion, showcase your work at the graduation event, and join the NuruLife Creative Network for life.</p>
+</div>
+</div>
+</div>
+<div style="margin-top:32px;">
+<a class="btn-primary" href="#contact">Apply for Cohort 1 →</a>
+</div>
+</div>
+<div class="fellowship-visual fade-right">
+<div class="fv-content">
+<div class="fv-title">NuruLife Creative Fellowship</div>
+<div class="fv-sub">Cohort 1 · June–August 2027</div>
+<div class="fv-stats">
+<div class="fv-stat">
+<span class="fv-stat-num">6</span>
+<span class="fv-stat-label">Months</span>
+</div>
+<div class="fv-stat">
+<span class="fv-stat-num">8</span>
+<span class="fv-stat-label">Disciplines</span>
+</div>
+<div class="fv-stat">
+<span class="fv-stat-num">10</span>
+<span class="fv-stat-label">Fellows (Cohort 1)</span>
+</div>
+<div class="fv-stat">
+<span class="fv-stat-num">200+</span>
+<span class="fv-stat-label">By 2029</span>
+</div>
+</div>
+<div class="fv-disciplines">
+<span class="fv-disc">Scriptwriting</span>
+<span class="fv-disc">Directing</span>
+<span class="fv-disc">Acting</span>
+<span class="fv-disc">Cinematography</span>
+<span class="fv-disc">Editing</span>
+<span class="fv-disc">Sound Design</span>
+<span class="fv-disc">Marketing</span>
+<span class="fv-disc">Faith Leadership</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- IMPACT -->
+<div class="section-full impact-bg">
+<div class="impact-inner">
+<div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 0;">
+<div class="section-tag" style="justify-content:center; color:rgba(255,255,255,0.6);">Our Vision</div>
+<h2 class="section-title" style="color:var(--white);">The Impact We're <span style="color:var(--orange);">Building Toward</span></h2>
+</div>
+<div class="impact-grid">
+<div class="impact-card fade-up">
+<span class="impact-icon">🎬</span>
+<span class="impact-num">6</span>
+<div class="impact-divider"></div>
+<span class="impact-label">Productions by 2029</span>
+</div>
+<div class="impact-card fade-up" style="transition-delay:0.1s">
+<span class="impact-icon">👥</span>
+<span class="impact-num">200+</span>
+<div class="impact-divider"></div>
+<span class="impact-label">Creatives Trained</span>
+</div>
+<div class="impact-card fade-up" style="transition-delay:0.2s">
+<span class="impact-icon">🌍</span>
+<span class="impact-num">100K+</span>
+<div class="impact-divider"></div>
+<span class="impact-label">Audience Reached</span>
+</div>
+<div class="impact-card fade-up" style="transition-delay:0.3s">
+<span class="impact-icon">🤝</span>
+<span class="impact-num">5+</span>
+<div class="impact-divider"></div>
+<span class="impact-label">Strategic Partners</span>
+</div>
+</div>
+</div>
+</div>
+<!-- PARTNERS -->
+<div class="partners-strip">
+<div class="partner-item">
+<div class="partner-name">MUT Christian Union</div>
+<div class="partner-type">Church Partner</div>
+</div>
+<div class="partner-item">
+<div class="partner-name">Ingweplex</div>
+<div class="partner-type">Brand Consultancy</div>
+</div>
+<div class="partner-item">
+<div class="partner-name">Murang'a University</div>
+<div class="partner-type">Educational Partner</div>
+</div>
+<div class="partner-item">
+<div class="partner-name">Your Church Here</div>
+<div class="partner-type">Become a Partner →</div>
+</div>
+<div class="partner-item">
+<div class="partner-name">Your Organization</div>
+<div class="partner-type">Partner With Us →</div>
+</div>
+</div>
+<!-- CONTACT -->
+<section id="contact">
+<div class="section-tag">Get In Touch</div>
+<h2 class="section-title">Let's <span class="hl">Build Together</span></h2>
+<p class="section-desc" style="margin-bottom:60px;">Whether you want to partner with us, support our work, join the Creative Fellowship, or simply learn more — we'd love to hear from you.</p>
+<div class="contact-wrap">
+<div class="contact-info fade-left">
+<div class="contact-item">
+<div class="contact-icon">📍</div>
+<div>
+<div class="contact-label">Location</div>
+<div class="contact-val">Nairobi, Kenya</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">✉️</div>
+<div>
+<div class="contact-label">Email</div>
+<div class="contact-val">Ingweplex@gmail.com</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">🌐</div>
+<div>
+<div class="contact-label">Brand Consultancy</div>
+<div class="contact-val">Ingweplex.vercel.app</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">📱</div>
+<div>
+<div class="contact-label">Social Media</div>
+<div class="contact-val">@NuruLifeProductions</div>
+</div>
+</div>
+<div style="margin-top:40px; padding:28px; background:var(--light); border-radius:12px; border-left:4px solid var(--orange);">
+<p style="font-size:14px; color:var(--lgray); line-height:1.8; font-style:italic;">
+            "Invest in stories that change the world." — We are actively seeking church partners, donors, sponsors, and creative collaborators who share our vision.
+          </p>
+</div>
+</div>
+<div class="contact-form fade-right">
+<h3 style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:20px; color:var(--blue); margin-bottom:24px;">Send Us a Message</h3>
+<div class="form-row">
+<div class="form-group">
+<label>First Name</label>
+<input placeholder="Your first name" type="text"/>
+</div>
+<div class="form-group">
+<label>Last Name</label>
+<input placeholder="Your last name" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input placeholder="your@email.com" type="email"/>
+</div>
+<div class="form-group">
+<label>I Am Interested In</label>
+<select>
+<option>Partnering with NuruLife</option>
+<option>Joining the Creative Fellowship</option>
+<option>Sponsoring a Production</option>
+<option>Donating / Grant Inquiry</option>
+<option>Production Services</option>
+<option>General Inquiry</option>
+</select>
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea placeholder="Tell us about yourself and how you'd like to connect with NuruLife Productions..."></textarea>
+</div>
+<button class="form-submit">Send Message ✦</button>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-inner">
+<div class="footer-top">
+<div class="footer-brand">
+<div class="fb-logo">NURU<span>LIFE</span> PRODUCTIONS</div>
+<div class="fb-tag">Shining Light · Transforming Lives</div>
+<div class="fb-desc">A Kenyan Christian media movement operating through a Three-Pillar Hybrid Model: Transformative Content Production, the NuruLife Creative Academy, and Technology &amp; Platform Innovation (StoryAI + NuruStream). Closing the 4-Gap Crisis in African Christian media.</div>
+<div class="fb-scripture">"You are the light of the world." — Matthew 5:14</div>
+</div>
+<div class="footer-col">
+<h4>Navigate</h4>
+<ul>
+<li><a href="#about">About Us</a></li>
+<li><a href="#what-we-do">What We Do</a></li>
+<li><a href="#productions">Productions</a></li>
+<li><a href="#team">Our Team</a></li>
+<li><a href="#fellowship">Fellowship</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Productions</h4>
+<ul>
+<li><a href="#productions">Beneath the Silence</a></li>
+<li><a href="#productions">I AM INNOCENT</a></li>
+<li><a href="#productions">NuruLife Conversations</a></li>
+<li><a href="#productions">Documentary 2028</a></li>
+<li><a href="#productions">Feature Film 2029</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Get Involved</h4>
+<ul>
+<li><a href="#fellowship">Join the Fellowship</a></li>
+<li><a href="#contact">Partner With Us</a></li>
+<li><a href="#contact">Sponsor a Production</a></li>
+<li><a href="#contact">Donate</a></li>
+<li><a href="#contact">Volunteer</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 <span class="fb-orange">NuruLife Productions</span>. All rights reserved. Brand by <span class="fb-orange">Ingweplex</span>.</p>
+<div class="social-links">
+<a class="social-link" href="#">📸</a>
+<a class="social-link" href="#">▶️</a>
+<a class="social-link" href="#">🎵</a>
+<a class="social-link" href="#">💼</a>
+<a class="social-link" href="#">🐦</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.style.padding = '12px 60px';
+        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.padding = '18px 60px';
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    // Smooth active nav
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--orange)' : '';
+      });
+    });
+  </script>
+</body>
+</html>

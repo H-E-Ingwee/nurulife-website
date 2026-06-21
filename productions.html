@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Productions | NuruLife Productions</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css" rel="stylesheet"/><link href="css/animations.css" rel="stylesheet"/>
+<style>
+    .prod-hero-card{background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));border-radius:24px;padding:60px;margin-bottom:60px;position:relative;overflow:hidden;border:1px solid rgba(242,125,22,0.3);}
+    .prod-hero-card::before{content:'';position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--orange) 0,var(--orange) 1px,transparent 0,transparent 30px);}
+    .phc-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .phc-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(242,125,22,0.2);border:1px solid rgba(242,125,22,0.4);padding:6px 16px;border-radius:20px;margin-bottom:16px;}
+    .phc-badge span{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+    .phc-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(36px,4vw,56px);color:var(--white);line-height:1.05;margin-bottom:16px;}
+    .phc-title .hl{color:var(--orange);}
+    .phc-desc{font-size:16px;color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:28px;}
+    .phc-meta{display:flex;gap:24px;flex-wrap:wrap;}
+    .phc-meta-item{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6);}
+    .phc-visual{display:flex;align-items:center;justify-content:center;height:280px;background:rgba(0,0,0,0.2);border-radius:16px;font-size:100px;opacity:0.4;}
+    .prod-section-title{font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--blue);margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+    .prod-section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--orange),transparent);}
+    .prod-full-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-bottom:60px;}
+    .pfc{border-radius:20px;overflow:hidden;background:var(--blue);border:1px solid rgba(242,125,22,0.15);transition:var(--transition);}
+    .pfc:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.3);border-color:var(--orange);}
+    .pfc-visual{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .pfc-visual.bts{background:linear-gradient(135deg,#1a0a0f,var(--maroon));}
+    .pfc-visual.iai{background:linear-gradient(135deg,#0a1a2a,var(--blue));}
+    .pfc-visual.pod{background:linear-gradient(135deg,#1a0f00,#4a2800);}
+    .pfc-visual.doc{background:linear-gradient(135deg,#0a1a0a,#1a3a1a);}
+    .pfc-visual.feat{background:linear-gradient(135deg,#1a1a0a,#3a3a0a);}
+    .pfc-visual.fest{background:linear-gradient(135deg,#0a0a1a,#1a1a3a);}
+    .pfc-overlay{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.015) 0,rgba(255,255,255,0.015) 1px,transparent 0,transparent 30px);}
+    .pfc-icon{font-size:64px;opacity:0.25;position:relative;z-index:1;}
+    .pfc-badge{position:absolute;top:14px;right:14px;z-index:2;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;}
+    .bp{background:rgba(242,125,22,0.9);color:var(--white);}
+    .bs{background:rgba(255,255,255,0.12);color:var(--white);border:1px solid rgba(255,255,255,0.25);}
+    .bl{background:rgba(46,125,50,0.9);color:var(--white);}
+    .pfc-info{padding:28px;}
+    .pfc-year{font-size:10px;color:var(--orange);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+    .pfc-name{font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:var(--white);margin-bottom:10px;}
+    .pfc-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:16px;}
+    .pfc-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+    .pfc-detail{padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:8px;}
+    .pfc-detail-label{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+    .pfc-detail-val{font-size:13px;color:rgba(255,255,255,0.8);font-weight:600;}
+    .pfc-actions{display:flex;gap:10px;}
+    .pfc-btn{padding:10px 20px;border-radius:6px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:var(--transition);display:inline-flex;align-items:center;gap:6px;}
+    .pfc-btn-primary{background:var(--orange);color:var(--white);}
+    .pfc-btn-primary:hover{background:var(--maroon);}
+    .pfc-btn-secondary{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.15);}
+    .pfc-btn-secondary:hover{background:rgba(255,255,255,0.15);color:var(--white);}
+    .timeline-section{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));border-radius:24px;padding:60px;margin-top:60px;}
+    .timeline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;position:relative;}
+    .timeline-grid::before{content:'';position:absolute;top:24px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--orange),var(--maroon));z-index:0;}
+    .tl-item{text-align:center;position:relative;z-index:1;}
+    .tl-dot{width:48px;height:48px;border-radius:50%;background:var(--maroon);border:3px solid var(--orange);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px;color:var(--white);}
+    .tl-year{font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:var(--orange);margin-bottom:8px;}
+    .tl-items{display:flex;flex-direction:column;gap:6px;}
+    .tl-item-tag{font-size:12px;color:rgba(255,255,255,0.6);padding:4px 10px;background:rgba(255,255,255,0.06);border-radius:20px;display:inline-block;}
+    .podcast-section{margin-top:60px;}
+    .podcast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;}
+    .podcast-card{background:var(--light);border-radius:var(--radius);padding:24px;border:1px solid var(--border);transition:var(--transition);}
+    .podcast-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(242,125,22,0.3);}
+    .pc-icon{font-size:32px;margin-bottom:12px;display:block;}
+    .pc-ep{font-size:10px;color:var(--orange);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+    .pc-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;color:var(--blue);margin-bottom:8px;}
+    .pc-desc{font-size:13px;color:var(--lgray);line-height:1.65;}
+    .pc-platform{display:flex;gap:8px;margin-top:14px;}
+    .pc-plat{padding:4px 10px;background:var(--blue);color:var(--white);border-radius:20px;font-size:10px;font-weight:600;}
+    @media(max-width:900px){.phc-inner,.prod-full-grid{grid-template-columns:1fr;}.timeline-grid{grid-template-columns:repeat(2,1fr);}.podcast-grid{grid-template-columns:1fr;}.timeline-grid::before{display:none;}}
+  </style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-follower"></div>
+<div id="scroll-progress"></div>
+<div class="announce-bar">🎬 <strong>Beneath the Silence</strong> premieres <strong>March 2027</strong>  ·  <a href="#bts">Learn More ↓</a><button class="announce-close">×</button></div>
+<nav>
+<a class="nav-logo" href="index.html"><div class="nav-logo-mark">NL</div><div class="nav-logo-text"><div class="brand">NURULIFE</div><div class="sub">Productions</div></div></a>
+<div class="nav-center"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link active" href="productions.html">Productions</a><a class="nav-link" href="fellowship.html">Fellowship</a><a class="nav-link" href="services.html">Services</a><a class="nav-link" href="blog.html">Blog</a><a class="nav-link" href="contact.html">Contact</a></div>
+<div class="nav-right"><div class="nav-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div><a class="nav-cta" href="contact.html">✦ Partner With Us</a></div>
+<button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-menu-close">×</button><nav class="mobile-menu-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="productions.html">Productions</a><a href="fellowship.html">Fellowship</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav><div class="mobile-menu-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div></div>
+<div class="page-hero">
+<div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+<div class="page-hero-content">
+<div class="page-hero-tag">Our Work</div>
+<h1 class="page-hero-title">Stories That <span class="hl">Move You.</span><br/>Truth That Anchors You.</h1>
+<p class="page-hero-desc">Every NuruLife production is a declaration that Christian media can be excellent, relevant, and genuinely transformative. From short films to stage productions, podcasts to documentaries — we tell stories that matter.</p>
+</div>
+</div>
+<section class="section">
+<!-- FEATURED: BENEATH THE SILENCE -->
+<div class="prod-hero-card fade-up" id="bts">
+<div class="phc-inner">
+<div>
+<div class="phc-badge"><span>🎬 Featured Production · In Production</span></div>
+<h2 class="phc-title">Beneath the <span class="hl">Silence</span></h2>
+<p class="phc-desc">A powerful short film exploring the hidden struggles of mental health, faith, and the transformative power of community among young Kenyans. First staged at Murang'a University of Technology on 23rd March 2026 — now being developed into a full short film premiering March 2027.</p>
+<div class="phc-meta">
+<div class="phc-meta-item">🎭 Christian Drama</div>
+<div class="phc-meta-item">📍 Nairobi, Kenya</div>
+<div class="phc-meta-item">🗓️ Premiere: March 2027</div>
+<div class="phc-meta-item">🎬 Director: Grace Kanyiri</div>
+<div class="phc-meta-item">✍️ Script: Brian Ingwee</div>
+</div>
+<div style="margin-top:28px;display:flex;gap:12px;">
+<a class="btn btn-primary" href="contact.html">🎟️ Get Premiere Updates</a>
+<a class="btn btn-secondary" href="contact.html">🤝 Sponsor This Film</a>
+</div>
+</div>
+<div class="phc-visual">🎬</div>
+</div>
+</div>
+<!-- ALL PRODUCTIONS -->
+<div class="prod-section-title fade-up">Films &amp; Stage Productions</div>
+<div class="prod-full-grid">
+<div class="pfc fade-up" id="iai">
+<div class="pfc-visual iai"><div class="pfc-overlay"></div><span class="pfc-icon">🎭</span><span class="pfc-badge bs">Coming 2027</span></div>
+<div class="pfc-info">
+<div class="pfc-year">Stage Production · 2027</div>
+<div class="pfc-name">I AM INNOCENT</div>
+<div class="pfc-desc">A gripping multi-venue touring stage play addressing themes of justice, redemption, and the power of truth. Drawing on real societal challenges while anchoring the narrative in biblical principles.</div>
+<div class="pfc-details">
+<div class="pfc-detail"><div class="pfc-detail-label">Format</div><div class="pfc-detail-val">Stage Production</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Tour Dates</div><div class="pfc-detail-val">Aug–Sep 2027</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Theme</div><div class="pfc-detail-val">Justice &amp; Redemption</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Venues</div><div class="pfc-detail-val">3–5 Locations</div></div>
+</div>
+<div class="pfc-actions"><a class="pfc-btn pfc-btn-primary" href="contact.html">Get Tour Updates</a><a class="pfc-btn pfc-btn-secondary" href="contact.html">Sponsor Tour</a></div>
+</div>
+</div>
+<div class="pfc fade-up delay-1">
+<div class="pfc-visual doc"><div class="pfc-overlay"></div><span class="pfc-icon">📽️</span><span class="pfc-badge bs">Coming 2028</span></div>
+<div class="pfc-info">
+<div class="pfc-year">Documentary · 2028</div>
+<div class="pfc-name">Faith &amp; Social Transformation</div>
+<div class="pfc-desc">An in-depth documentary exploring real stories of community transformation driven by faith, creativity, and resilience in Kenya. Production: Q1–Q3 2028. Directly addresses the Relevance Gap and SDG 3 (Good Health & Well-being) and SDG 16 (Peace, Justice & Strong Institutions).</div>
+<div class="pfc-details">
+<div class="pfc-detail"><div class="pfc-detail-label">Format</div><div class="pfc-detail-val">Documentary</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Release</div><div class="pfc-detail-val">2028</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Theme</div><div class="pfc-detail-val">Social Impact</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Distribution</div><div class="pfc-detail-val">Digital + NGO</div></div>
+</div>
+<div class="pfc-actions"><a class="pfc-btn pfc-btn-primary" href="contact.html">Partner With Us</a></div>
+</div>
+</div>
+<div class="pfc fade-up delay-2">
+<div class="pfc-visual feat"><div class="pfc-overlay"></div><span class="pfc-icon">🎥</span><span class="pfc-badge bs">In Development 2029</span></div>
+<div class="pfc-info">
+<div class="pfc-year">Feature Film · 2029</div>
+<div class="pfc-name">Feature Film (Title TBA)</div>
+<div class="pfc-desc">NuruLife Productions' first feature-length film — the culmination of three years of organizational growth, talent development, and production experience. Positioning NuruLife for national and international recognition.</div>
+<div class="pfc-details">
+<div class="pfc-detail"><div class="pfc-detail-label">Format</div><div class="pfc-detail-val">Feature Film (90+ min)</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Development</div><div class="pfc-detail-val">2029</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Distribution</div><div class="pfc-detail-val">Cinema + Streaming</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Status</div><div class="pfc-detail-val">Concept Stage</div></div>
+</div>
+<div class="pfc-actions"><a class="pfc-btn pfc-btn-primary" href="contact.html">Invest in This Film</a></div>
+</div>
+</div>
+<div class="pfc fade-up delay-3">
+<div class="pfc-visual fest"><div class="pfc-overlay"></div><span class="pfc-icon">🎪</span><span class="pfc-badge bs">Coming 2028</span></div>
+<div class="pfc-info">
+<div class="pfc-year">Annual Event · 2028</div>
+<div class="pfc-name">NuruLife Creative Arts Festival</div>
+<div class="pfc-desc">An annual gathering of Christian creatives — filmmakers, actors, musicians, writers, dancers, and visual artists — designed to celebrate excellence, foster community, and launch new talent. Inaugural festival: Q4 2028. Target: 500–1,000 attendees. Revenue target: KES 400,000–700,000.</div>
+<div class="pfc-details">
+<div class="pfc-detail"><div class="pfc-detail-label">Format</div><div class="pfc-detail-val">Multi-Day Festival</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Inaugural</div><div class="pfc-detail-val">Q4 2028</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Target</div><div class="pfc-detail-val">500–1,000 Attendees</div></div>
+<div class="pfc-detail"><div class="pfc-detail-label">Annual</div><div class="pfc-detail-val">Every Year</div></div>
+</div>
+<div class="pfc-actions"><a class="pfc-btn pfc-btn-primary" href="contact.html">Sponsor the Festival</a></div>
+</div>
+</div>
+</div>
+<!-- PODCAST -->
+<div class="podcast-section">
+<div class="prod-section-title fade-up">Podcast Network</div>
+<div style="background:linear-gradient(135deg,#1a0f00,#4a2800);border-radius:20px;padding:40px;margin-bottom:32px;border:1px solid rgba(242,125,22,0.2);">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+<div>
+<div style="font-size:11px;color:var(--orange);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Launching September 2026</div>
+<div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:32px;color:var(--white);margin-bottom:12px;">NuruLife Conversations</div>
+<p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:20px;">Our flagship monthly podcast exploring faith, creativity, culture, and purpose. Long-form conversations with Christian creatives, leaders, and thinkers who are making an impact in their field.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<span style="padding:6px 14px;background:rgba(242,125,22,0.15);border:1px solid rgba(242,125,22,0.3);border-radius:20px;font-size:12px;color:var(--orange);font-weight:600;">Monthly Episodes</span>
+<span style="padding:6px 14px;background:rgba(242,125,22,0.15);border:1px solid rgba(242,125,22,0.3);border-radius:20px;font-size:12px;color:var(--orange);font-weight:600;">36 Episodes by 2029</span>
+<span style="padding:6px 14px;background:rgba(242,125,22,0.15);border:1px solid rgba(242,125,22,0.3);border-radius:20px;font-size:12px;color:var(--orange);font-weight:600;">All Platforms</span>
+</div>
+<div style="margin-top:24px;display:flex;gap:10px;">
+<a class="btn btn-primary btn-sm" href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️ YouTube</a>
+<a class="btn btn-secondary btn-sm" href="contact.html">🎙️ Sponsor an Episode</a>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;">
+<div style="padding:16px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+<div style="font-size:10px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Coming Soon · Show 2</div>
+<div style="font-weight:700;color:var(--white);font-size:14px;">Faith &amp; Film</div>
+<div style="font-size:12px;color:rgba(255,255,255,0.5);">Craft of filmmaking through a biblical lens · Q1 2027</div>
+</div>
+<div style="padding:16px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+<div style="font-size:10px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Coming Soon · Show 3</div>
+<div style="font-weight:700;color:var(--white);font-size:14px;">The Creative's Devotional</div>
+<div style="font-size:12px;color:rgba(255,255,255,0.5);">Weekly devotional for Christian creatives · Q2 2027</div>
+</div>
+<div style="padding:16px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+<div style="font-size:10px;color:var(--orange);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Coming Soon · Show 4</div>
+<div style="font-weight:700;color:var(--white);font-size:14px;">African Storytellers</div>
+<div style="font-size:12px;color:rgba(255,255,255,0.5);">Celebrating African narrative traditions · Q3 2027</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PRODUCTION TIMELINE -->
+<div class="timeline-section fade-up">
+<div class="section-tag" style="color:var(--orange);">Production Roadmap</div>
+<h2 class="section-title text-white">Our Journey <span class="hl-o">2026 → 2029</span></h2>
+<div class="timeline-grid">
+<div class="tl-item">
+<div class="tl-dot">26</div>
+<div class="tl-year">2026</div>
+<div class="tl-items">
+<span class="tl-item-tag">Legal Registration</span>
+<span class="tl-item-tag">Podcast Launch</span>
+<span class="tl-item-tag">Film Pre-Production</span>
+<span class="tl-item-tag">Fellowship Launch</span>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot">27</div>
+<div class="tl-year">2027</div>
+<div class="tl-items">
+<span class="tl-item-tag">Beneath the Silence Premiere</span>
+<span class="tl-item-tag">I AM INNOCENT Tour</span>
+<span class="tl-item-tag">Board of Advisors</span>
+<span class="tl-item-tag">Production Services</span>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot">28</div>
+<div class="tl-year">2028</div>
+<div class="tl-items">
+<span class="tl-item-tag">Documentary Release</span>
+<span class="tl-item-tag">Creative Arts Festival</span>
+<span class="tl-item-tag">StoryAI MVP</span>
+<span class="tl-item-tag">NuruLife Studios</span>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-dot">29</div>
+<div class="tl-year">2029</div>
+<div class="tl-items">
+<span class="tl-item-tag">Feature Film Development</span>
+<span class="tl-item-tag">National Recognition</span>
+<span class="tl-item-tag">100K+ Audience</span>
+<span class="tl-item-tag">Academy Franchise</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="newsletter-strip"><div class="newsletter-inner"><div class="newsletter-text"><h3>Never Miss a Production</h3><p>Get premiere dates, behind-the-scenes content, and production updates.</p></div><form class="newsletter-form" onsubmit="return false;"><input placeholder="Your email address" type="email"/><button type="submit">Subscribe</button></form></div></div>
+<footer><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="fb-logo">NURU<span>LIFE</span> PRODUCTIONS</div><div class="fb-tag">Shining Light · Transforming Lives</div><div class="fb-desc">A Kenyan Christian media organization producing transformative films, stage productions, podcasts, and creative arts content.</div><div class="fb-scripture">"You are the light of the world." — Matthew 5:14</div><div class="footer-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a><a href="mailto:nurulifeproduction@gmail.com">✉️</a></div></div><div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="productions.html">Productions</a></li><li><a href="fellowship.html">Fellowship</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-col"><h4>Productions</h4><ul><li><a href="#bts">Beneath the Silence</a></li><li><a href="#iai">I AM INNOCENT</a></li><li><a href="productions.html">NuruLife Conversations</a></li><li><a href="productions.html">Documentary 2028</a></li><li><a href="productions.html">Feature Film 2029</a></li></ul></div><div class="footer-col"><h4>Get Involved</h4><ul><li><a href="fellowship.html">Join the Fellowship</a></li><li><a href="contact.html">Sponsor a Production</a></li><li><a href="contact.html">Partner With Us</a></li><li><a href="mailto:nurulifeproduction@gmail.com">Email Us</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 <span class="hl">NuruLife Productions</span>. All rights reserved. Brand by <span class="hl">Ingweplex</span>.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></footer>
+<button id="back-to-top">↑</button>
+<a href="https://wa.me/254000000000" id="whatsapp-btn" target="_blank">💬</a>
+<script src="js/main.js"></script>
+</body>
+</html>

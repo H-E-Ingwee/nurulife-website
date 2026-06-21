@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Creative Fellowship | NuruLife Productions</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css" rel="stylesheet"/><link href="css/animations.css" rel="stylesheet"/>
+<style>
+    .fellowship-hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px;}
+    .countdown-wrap{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px;text-align:center;}
+    .countdown-label{font-size:11px;color:var(--orange);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+    .disc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;}
+    .disc-card{padding:28px 20px;border-radius:var(--radius);background:var(--white);border:1px solid var(--border);text-align:center;transition:var(--transition);box-shadow:var(--shadow);}
+    .disc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(242,125,22,0.3);}
+    .disc-icon{font-size:36px;margin-bottom:12px;display:block;}
+    .disc-name{font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:var(--blue);margin-bottom:6px;}
+    .disc-sessions{font-size:11px;color:var(--orange);font-weight:700;}
+    .disc-desc{font-size:12px;color:var(--lgray);line-height:1.6;margin-top:8px;}
+    .journey-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;}
+    .journey-card{padding:32px 24px;border-radius:var(--radius);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-align:center;transition:var(--transition);position:relative;}
+    .journey-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-6px);border-color:rgba(242,125,22,0.3);}
+    .journey-num{width:52px;height:52px;border-radius:50%;background:var(--maroon);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:20px;color:var(--white);margin:0 auto 16px;}
+    .journey-title{font-family:'Montserrat',sans-serif;font-weight:700;font-size:16px;color:var(--white);margin-bottom:8px;}
+    .journey-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.7;}
+    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;}
+    .benefit-item{display:flex;gap:14px;align-items:flex-start;padding:20px;background:var(--white);border-radius:10px;border:1px solid var(--border);transition:var(--transition);}
+    .benefit-item:hover{border-color:rgba(242,125,22,0.3);transform:translateX(4px);}
+    .benefit-icon{font-size:24px;flex-shrink:0;}
+    .benefit-title{font-weight:700;font-size:14px;color:var(--blue);margin-bottom:4px;}
+    .benefit-desc{font-size:13px;color:var(--lgray);line-height:1.6;}
+    .apply-form-wrap{background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));border-radius:24px;padding:60px;border:1px solid rgba(242,125,22,0.2);}
+    .form-group{margin-bottom:20px;}
+    .form-group label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 16px;background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--white);font-size:14px;font-family:'Open Sans',sans-serif;transition:var(--transition);}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.3);}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);background:rgba(255,255,255,0.12);}
+    .form-group select option{background:var(--blue-dark);color:var(--white);}
+    .form-group textarea{height:120px;resize:vertical;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .form-submit{width:100%;padding:16px;background:var(--orange);color:var(--white);border:none;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--transition);}
+    .form-submit:hover{background:var(--maroon);transform:translateY(-2px);}
+    .step-indicators{display:flex;gap:8px;margin-bottom:32px;}
+    .step-indicator{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);transition:var(--transition);}
+    .step-indicator.active{background:var(--orange);}
+    .step-indicator.done{background:var(--maroon);}
+    .step-label{font-family:'Montserrat',sans-serif;font-weight:700;font-size:18px;color:var(--white);margin-bottom:24px;}
+    .step-nav{display:flex;justify-content:space-between;margin-top:24px;}
+    .step-btn{padding:12px 24px;border-radius:6px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:var(--transition);cursor:pointer;}
+    .step-prev-btn{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.15);}
+    .step-prev-btn:hover{background:rgba(255,255,255,0.15);}
+    .step-next-btn{background:var(--orange);color:var(--white);border:none;}
+    .step-next-btn:hover{background:var(--maroon);}
+    .faq-section{margin-top:60px;}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+    .faq-item{padding:24px;background:var(--light);border-radius:12px;border:1px solid var(--border);}
+    .faq-q{font-weight:700;font-size:15px;color:var(--blue);margin-bottom:8px;}
+    .faq-a{font-size:14px;color:var(--lgray);line-height:1.7;}
+    @media(max-width:900px){.fellowship-hero-inner,.disc-grid,.journey-grid,.benefits-grid,.faq-grid{grid-template-columns:1fr;}.disc-grid{grid-template-columns:repeat(2,1fr);}.journey-grid{grid-template-columns:repeat(2,1fr);}.apply-form-wrap{padding:32px 20px;}.form-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-follower"></div>
+<div id="scroll-progress"></div>
+<div class="announce-bar">🎓 <strong>Creative Fellowship Cohort 1</strong> — Applications open for <strong>June–August 2027</strong>  ·  <a href="#apply">Apply Now →</a><button class="announce-close">×</button></div>
+<nav>
+<a class="nav-logo" href="index.html"><div class="nav-logo-mark">NL</div><div class="nav-logo-text"><div class="brand">NURULIFE</div><div class="sub">Productions</div></div></a>
+<div class="nav-center"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="productions.html">Productions</a><a class="nav-link active" href="fellowship.html">Fellowship</a><a class="nav-link" href="services.html">Services</a><a class="nav-link" href="blog.html">Blog</a><a class="nav-link" href="contact.html">Contact</a></div>
+<div class="nav-right"><div class="nav-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div><a class="nav-cta" href="#apply">✦ Apply Now</a></div>
+<button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu"><button class="mobile-menu-close">×</button><nav class="mobile-menu-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="productions.html">Productions</a><a href="fellowship.html">Fellowship</a><a href="services.html">Services</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav><div class="mobile-menu-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a></div></div>
+<div class="page-hero">
+<div class="page-hero-bg"></div><div class="page-hero-glow"></div>
+<div class="page-hero-content">
+<div class="page-hero-tag">Creative Fellowship</div>
+<h1 class="page-hero-title">Your Gift Has a <span class="hl">Purpose.</span><br/>Let It Shine.</h1>
+<p class="page-hero-desc">The NuruLife Creative Academy officially launches June–August 2027. The Creative Fellowship is our flagship 6-month cohort programme — structured, faith-aligned, and practically-oriented for emerging African Christian creatives. We don't just teach skills — we shape storytellers, develop leaders, and build a community.</p>
+</div>
+</div>
+<section class="section">
+<div class="fellowship-hero-inner">
+<div class="fade-left">
+<div class="section-tag">Cohort 1 · June–August 2027</div>
+<h2 class="section-title">Africa's Premier <span class="hl">Faith-Aligned</span> Creative Training</h2>
+<p class="section-desc">The NuruLife Creative Fellowship is not just a training programme. It is a transformation journey. Over 6 months, you will develop your creative skills, deepen your faith, build lasting relationships, and produce real work that will form the foundation of your creative career.</p>
+<p class="section-desc" style="margin-top:16px;">We are looking for passionate, faith-driven young Kenyans who believe their creative gifts have a Kingdom purpose — and who are willing to do the work to develop them.</p>
+<div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;">
+<a class="btn btn-primary btn-lg" href="#apply">Apply for Cohort 1 →</a>
+<a class="btn btn-outline btn-lg" href="#curriculum">View Curriculum ↓</a>
+</div>
+</div>
+<div class="fade-right">
+<div class="countdown-wrap">
+<div class="countdown-label">⏳ Cohort 1 Launches In</div>
+<div id="fellowship-countdown" style="margin:16px 0;"></div>
+<div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+<div style="padding:16px;background:rgba(242,125,22,0.1);border-radius:10px;border:1px solid rgba(242,125,22,0.2);text-align:center;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--orange);display:block;">10</span><span style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Fellows</span></div>
+<div style="padding:16px;background:rgba(242,125,22,0.1);border-radius:10px;border:1px solid rgba(242,125,22,0.2);text-align:center;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--orange);display:block;">6</span><span style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Months</span></div>
+<div style="padding:16px;background:rgba(242,125,22,0.1);border-radius:10px;border:1px solid rgba(242,125,22,0.2);text-align:center;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--orange);display:block;">8</span><span style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Disciplines</span></div>
+<div style="padding:16px;background:rgba(242,125,22,0.1);border-radius:10px;border:1px solid rgba(242,125,22,0.2);text-align:center;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:28px;color:var(--orange);display:block;">24+</span><span style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">Sessions</span></div>
+</div>
+<div style="margin-top:20px;padding:16px;background:rgba(115,14,32,0.2);border-radius:10px;border:1px solid rgba(115,14,32,0.3);">
+<div style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:4px;">Fellowship Fee</div>
+<div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;color:var(--white);">KES 3,000 – 5,000</div>
+<div style="font-size:11px;color:var(--orange);">Subsidized · Sponsorships available</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CURRICULUM -->
+<div class="section-full light-section" id="curriculum">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Curriculum</div>
+<h2 class="section-title">8 Disciplines. <span class="hl">One Foundation.</span></h2>
+<p class="section-desc" style="margin:0 auto;">Every discipline includes professional skill training, biblical integration, practical exercises, and a portfolio assignment. We teach by doing.</p>
+</div>
+<div class="disc-grid">
+<div class="disc-card fade-up"><span class="disc-icon">✍️</span><div class="disc-name">Scriptwriting &amp; Story Development</div><div class="disc-sessions">4 Sessions</div><div class="disc-desc">Story structure, character development, dialogue, biblical narrative frameworks, screenplay formatting.</div></div>
+<div class="disc-card fade-up delay-1"><span class="disc-icon">🎬</span><div class="disc-name">Directing &amp; Production Management</div><div class="disc-sessions">3 Sessions</div><div class="disc-desc">Vision communication, shot planning, crew management, production workflow, on-set leadership.</div></div>
+<div class="disc-card fade-up delay-2"><span class="disc-icon">🎭</span><div class="disc-name">Acting for Film &amp; Stage</div><div class="disc-sessions">3 Sessions</div><div class="disc-desc">Character development, emotional truth, camera technique, stage presence, audition skills.</div></div>
+<div class="disc-card fade-up delay-3"><span class="disc-icon">📷</span><div class="disc-name">Cinematography &amp; Camera</div><div class="disc-sessions">3 Sessions</div><div class="disc-desc">Camera operation, composition, lighting fundamentals, shot types, visual storytelling.</div></div>
+<div class="disc-card fade-up"><span class="disc-icon">🎞️</span><div class="disc-name">Video Editing &amp; Post-Production</div><div class="disc-sessions">3 Sessions</div><div class="disc-desc">Editing software, narrative editing, colour grading, sound mixing, export and delivery.</div></div>
+<div class="disc-card fade-up delay-1"><span class="disc-icon">🎵</span><div class="disc-name">Sound Design &amp; Audio Engineering</div><div class="disc-sessions">2 Sessions</div><div class="disc-desc">Recording techniques, audio editing, sound design, music integration, podcast production.</div></div>
+<div class="disc-card fade-up delay-2"><span class="disc-icon">📱</span><div class="disc-name">Marketing, Branding &amp; Digital Media</div><div class="disc-sessions">3 Sessions</div><div class="disc-desc">Brand strategy, social media, content marketing, audience building, digital distribution.</div></div>
+<div class="disc-card fade-up delay-3" style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));border-color:rgba(242,125,22,0.3);"><span class="disc-icon">🙏</span><div class="disc-name" style="color:var(--white);">Faith &amp; Creative Leadership</div><div class="disc-sessions" style="color:var(--orange);">3 Sessions</div><div class="disc-desc" style="color:rgba(255,255,255,0.7);">Biblical foundations of creativity, Kingdom calling, creative integrity, servant leadership.</div></div>
+</div>
+</div>
+</div>
+<!-- JOURNEY -->
+<div class="section-full dark-section">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">The Journey</div>
+<h2 class="section-title text-white">Your 6-Month <span class="hl-o">Transformation</span></h2>
+</div>
+<div class="journey-grid">
+<div class="journey-card fade-up"><div class="journey-num">1</div><div class="journey-title">Apply &amp; Be Selected</div><div class="journey-desc">Submit your application and share your creative story. We're looking for passion, faith, and a willingness to grow — not perfection.</div></div>
+<div class="journey-card fade-up delay-1"><div class="journey-num">2</div><div class="journey-title">Train Across 8 Disciplines</div><div class="journey-desc">24+ hours of structured training. Weekly sessions combining teaching, practical exercises, and peer feedback.</div></div>
+<div class="journey-card fade-up delay-2"><div class="journey-num">3</div><div class="journey-title">Work on Real Productions</div><div class="journey-desc">Hands-on experience on NuruLife's own productions. Build a professional portfolio. Work alongside experienced mentors.</div></div>
+<div class="journey-card fade-up delay-3"><div class="journey-num">4</div><div class="journey-title">Graduate &amp; Join the Network</div><div class="journey-desc">Receive your NuruLife Certificate of Completion, showcase your work, and join the NuruLife Creative Network for life.</div></div>
+</div>
+</div>
+</div>
+<!-- BENEFITS -->
+<section class="section">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">What You Receive</div>
+<h2 class="section-title">Everything You Need to <span class="hl">Shine</span></h2>
+</div>
+<div class="benefits-grid">
+<div class="benefit-item fade-up"><span class="benefit-icon">📚</span><div><div class="benefit-title">Professional Training</div><div class="benefit-desc">24+ hours of structured training across 8 creative disciplines with experienced facilitators.</div></div></div>
+<div class="benefit-item fade-up delay-1"><span class="benefit-icon">🙏</span><div><div class="benefit-title">Biblical Integration</div><div class="benefit-desc">Faith foundations woven into every discipline. We connect your craft to your calling.</div></div></div>
+<div class="benefit-item fade-up delay-2"><span class="benefit-icon">👤</span><div><div class="benefit-title">1-on-1 Mentorship</div><div class="benefit-desc">Regular mentorship sessions with experienced NuruLife team members matched to your discipline.</div></div></div>
+<div class="benefit-item fade-up delay-3"><span class="benefit-icon">🎬</span><div><div class="benefit-title">Production Experience</div><div class="benefit-desc">Hands-on experience on NuruLife's own productions. Real sets. Real deadlines. Real growth.</div></div></div>
+<div class="benefit-item fade-up"><span class="benefit-icon">💼</span><div><div class="benefit-title">Portfolio Development</div><div class="benefit-desc">A professional portfolio of completed creative work that demonstrates your skills and growth.</div></div></div>
+<div class="benefit-item fade-up delay-1"><span class="benefit-icon">🏆</span><div><div class="benefit-title">Certificate of Completion</div><div class="benefit-desc">NuruLife Creative Fellowship Certificate presented at a public graduation showcase event.</div></div></div>
+<div class="benefit-item fade-up delay-2"><span class="benefit-icon">🌐</span><div><div class="benefit-title">Alumni Network</div><div class="benefit-desc">Lifetime membership in the NuruLife Creative Network — a community of Christian creatives.</div></div></div>
+<div class="benefit-item fade-up delay-3"><span class="benefit-icon">🚀</span><div><div class="benefit-title">Career Pathways</div><div class="benefit-desc">Priority consideration for paid roles on future NuruLife productions and services projects.</div></div></div>
+<div class="benefit-item fade-up"><span class="benefit-icon">🤖</span><div><div class="benefit-title">StoryAI Access</div><div class="benefit-desc">Free access to NuruLife StoryAI (from 2028) — the AI filmmaking tool built for African Christian creatives.</div></div></div>
+</div>
+</section>
+<!-- APPLICATION FORM -->
+<div class="section-full dark-section" id="apply">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto 60px;">
+<div class="section-tag" style="justify-content:center;">Apply Now</div>
+<h2 class="section-title text-white">Join <span class="hl-o">Cohort 1</span> — June–August 2027</h2>
+<p class="section-desc" style="color:rgba(255,255,255,0.55);margin:0 auto;">Applications are open. Cohort 1 is limited to 10 fellows. Don't miss your place.</p>
+</div>
+<div class="apply-form-wrap fade-up" style="max-width:700px;margin:0 auto;">
+<div class="step-indicators">
+<div class="step-indicator active"></div>
+<div class="step-indicator"></div>
+<div class="step-indicator"></div>
+<div class="step-indicator"></div>
+</div>
+<form class="step-form" id="fellowship-form">
+<!-- Step 1 -->
+<div class="step-content active">
+<div class="step-label">Step 1 of 4: Personal Information</div>
+<div class="form-row">
+<div class="form-group"><label>First Name *</label><input placeholder="Your first name" required="" type="text"/></div>
+<div class="form-group"><label>Last Name *</label><input placeholder="Your last name" required="" type="text"/></div>
+</div>
+<div class="form-group"><label>Email Address *</label><input placeholder="your@email.com" required="" type="email"/></div>
+<div class="form-group"><label>Phone Number</label><input placeholder="+254 700 000 000" type="tel"/></div>
+<div class="form-group"><label>Age</label><input max="35" min="18" placeholder="Your age" type="number"/></div>
+<div class="step-nav"><div></div><button class="step-btn step-next-btn step-next" type="button">Next: Creative Background →</button></div>
+</div>
+<!-- Step 2 -->
+<div class="step-content">
+<div class="step-label">Step 2 of 4: Creative Background</div>
+<div class="form-group"><label>Primary Creative Discipline *</label><select required=""><option value="">Select your primary discipline</option><option>Scriptwriting &amp; Story Development</option><option>Directing &amp; Production Management</option><option>Acting for Film &amp; Stage</option><option>Cinematography &amp; Camera</option><option>Video Editing &amp; Post-Production</option><option>Sound Design &amp; Audio Engineering</option><option>Marketing, Branding &amp; Digital Media</option><option>Visual Art &amp; Design</option><option>Other</option></select></div>
+<div class="form-group"><label>Creative Experience</label><select><option>Complete beginner — no experience</option><option>Some experience — self-taught</option><option>Moderate experience — some training</option><option>Experienced — looking to grow further</option></select></div>
+<div class="form-group"><label>Tell us about your creative journey *</label><textarea placeholder="What creative work have you done? What are you passionate about creating? What has your journey looked like so far?" required=""></textarea></div>
+<div class="step-nav"><button class="step-btn step-prev-btn step-prev" type="button">← Back</button><button class="step-btn step-next-btn step-next" type="button">Next: Faith &amp; Purpose →</button></div>
+</div>
+<!-- Step 3 -->
+<div class="step-content">
+<div class="step-label">Step 3 of 4: Faith &amp; Purpose</div>
+<div class="form-group"><label>Your Faith Story *</label><textarea placeholder="Tell us about your faith. How does your Christian faith connect to your creative calling? What does Matthew 5:14-16 mean to you as a creative?" required=""></textarea></div>
+<div class="form-group"><label>Why the NuruLife Creative Fellowship? *</label><textarea placeholder="Why do you want to join the NuruLife Creative Fellowship? What do you hope to gain? How do you see your creative gifts serving God's Kingdom?" required=""></textarea></div>
+<div class="form-group"><label>Church / Ministry Affiliation</label><input placeholder="Your church or ministry (if applicable)" type="text"/></div>
+<div class="step-nav"><button class="step-btn step-prev-btn step-prev" type="button">← Back</button><button class="step-btn step-next-btn step-next" type="button">Next: Final Details →</button></div>
+</div>
+<!-- Step 4 -->
+<div class="step-content">
+<div class="step-label">Step 4 of 4: Final Details</div>
+<div class="form-group"><label>How did you hear about us?</label><select><option>Instagram (@NuruLifeProductions)</option><option>YouTube (@NuruLifeProductions)</option><option>TikTok (@NuruLifeProductions)</option><option>Church / Ministry</option><option>Friend or colleague</option><option>University / Campus</option><option>Other</option></select></div>
+<div class="form-group"><label>Fellowship Fee — Can you pay the KES 3,000–5,000 fee?</label><select><option>Yes, I can pay the full fee</option><option>I need a partial subsidy</option><option>I need a full scholarship / sponsorship</option></select></div>
+<div class="form-group"><label>Anything else you'd like us to know?</label><textarea placeholder="Any additional information, questions, or context you'd like to share with us..."></textarea></div>
+<div style="padding:16px;background:rgba(242,125,22,0.1);border-radius:8px;border:1px solid rgba(242,125,22,0.2);margin-bottom:20px;font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">By submitting this application, you confirm that you are a committed Christian, aged 18–35, and willing to commit to the full 6-month Creative Fellowship programme beginning June–August 2027.</div>
+<div class="step-nav"><button class="step-btn step-prev-btn step-prev" type="button">← Back</button><button class="form-submit" type="submit">Submit Application ✦</button></div>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- FAQ -->
+<section class="section">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">FAQ</div>
+<h2 class="section-title">Frequently Asked <span class="hl">Questions</span></h2>
+</div>
+<div class="faq-grid">
+<div class="faq-item fade-up"><div class="faq-q">Who can apply for the Creative Fellowship?</div><div class="faq-a">The Fellowship is open to committed Christians aged 18–35 with a passion for creative arts. We welcome all skill levels — from complete beginners to those with some experience. What matters most is your faith, your passion, and your willingness to grow.</div></div>
+<div class="faq-item fade-up delay-1"><div class="faq-q">How much does the Fellowship cost?</div><div class="faq-a">The fellowship fee is KES 3,000–5,000 for the full 6-month programme (subsidized by NuruLife and our sponsors). Partial and full scholarships are available for fellows who demonstrate financial need. No one will be turned away due to inability to pay.</div></div>
+<div class="faq-item fade-up delay-2"><div class="faq-q">How many hours per week does it require?</div><div class="faq-a">The Fellowship requires approximately 4–6 hours per week — one 2–3 hour session plus assignment time. Sessions are held on a fixed day and time each week. We design the programme to be manageable alongside university studies or part-time work.</div></div>
+<div class="faq-item fade-up delay-3"><div class="faq-q">Where are sessions held?</div><div class="faq-a">Sessions are held in Nairobi, Kenya (venue to be confirmed for Cohort 1). We also offer a hybrid option for fellows who cannot attend in person. From 2027, sessions will be held at NuruLife Studios.</div></div>
+<div class="faq-item fade-up"><div class="faq-q">What happens after I graduate?</div><div class="faq-a">Graduates receive a NuruLife Creative Fellowship Certificate of Completion, a professional portfolio, and lifetime membership in the NuruLife Creative Network. They are also given priority consideration for paid roles on future NuruLife productions.</div></div>
+<div class="faq-item fade-up delay-1"><div class="faq-q">Can I apply if I'm not in Nairobi?</div><div class="faq-a">Yes! We offer a hybrid attendance option for fellows outside Nairobi. We are also developing an online version of the Fellowship for future cohorts. Contact us at nurulifeproduction@gmail.com to discuss your situation.</div></div>
+</div>
+</section>
+<div class="newsletter-strip"><div class="newsletter-inner"><div class="newsletter-text"><h3>Stay in the Light</h3><p>Get updates on fellowship openings, productions, and NuruLife news.</p></div><form class="newsletter-form" onsubmit="return false;"><input placeholder="Your email address" type="email"/><button type="submit">Subscribe</button></form></div></div>
+<footer><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="fb-logo">NURU<span>LIFE</span> PRODUCTIONS</div><div class="fb-tag">Shining Light · Transforming Lives</div><div class="fb-desc">A Kenyan Christian media organization producing transformative films, stage productions, podcasts, and creative arts content.</div><div class="fb-scripture">"You are the light of the world." — Matthew 5:14</div><div class="footer-social"><a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a><a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a><a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a><a href="mailto:nurulifeproduction@gmail.com">✉️</a></div></div><div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="productions.html">Productions</a></li><li><a href="fellowship.html">Fellowship</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-col"><h4>Fellowship</h4><ul><li><a href="#curriculum">Curriculum</a></li><li><a href="#apply">Apply Now</a></li><li><a href="contact.html">Sponsor a Fellow</a></li><li><a href="contact.html">Become a Mentor</a></li></ul></div><div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:nurulifeproduction@gmail.com">nurulifeproduction@gmail.com</a></li><li><a href="https://instagram.com/NuruLifeProductions" target="_blank">@NuruLifeProductions</a></li><li><a href="contact.html">Send a Message</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 <span class="hl">NuruLife Productions</span>. All rights reserved. Brand by <span class="hl">Ingweplex</span>.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div></div></footer>
+<button id="back-to-top">↑</button>
+<a href="https://wa.me/254000000000" id="whatsapp-btn" target="_blank">💬</a>
+<script src="js/main.js"></script>
+<script>
+  const form = document.getElementById('fellowship-form');
+  if(form){form.addEventListener('submit',e=>{e.preventDefault();const btn=form.querySelector('.form-submit');btn.textContent='✓ Application Submitted! We\'ll be in touch.';btn.style.background='#2E7D32';btn.disabled=true;});}
+</script>
+</body>
+</html>

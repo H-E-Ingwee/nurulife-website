@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Give &amp; Support | NuruLife Productions</title>
+<meta content="Support NuruLife Productions — invest in transformative Christian media, talent development, and the next generation of African storytellers." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&amp;family=Open+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css" rel="stylesheet"/>
+<link href="css/animations.css" rel="stylesheet"/>
+<style>
+    /* ── GIVING HERO ── */
+    .giving-hero {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 50%, #a01428 100%);
+      padding: 160px 60px 100px;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .giving-hero::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.05;
+      background-image: repeating-linear-gradient(45deg, var(--orange) 0, var(--orange) 1px, transparent 0, transparent 30px);
+    }
+    .giving-hero-glow {
+      position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 600px;
+      background: radial-gradient(circle, rgba(242,125,22,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .giving-hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+    .giving-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 18px; border-radius: 20px; margin-bottom: 24px;
+      font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .giving-hero-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: clamp(40px, 6vw, 72px); color: var(--white);
+      line-height: 1.05; margin-bottom: 20px;
+    }
+    .giving-hero-title .hl { color: var(--orange); }
+    .giving-hero-desc {
+      font-size: 18px; color: rgba(255,255,255,0.75);
+      line-height: 1.8; margin-bottom: 40px; font-weight: 300;
+    }
+    .giving-hero-scripture {
+      font-size: 14px; color: rgba(255,255,255,0.5);
+      font-style: italic; margin-bottom: 40px;
+    }
+    .giving-quick-stats {
+      display: flex; justify-content: center; gap: 48px;
+      padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+    .gqs-item { text-align: center; }
+    .gqs-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 36px; color: var(--orange); display: block; line-height: 1; }
+    .gqs-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    /* ── FUNDRAISING GOALS ── */
+    .goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .goal-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 32px;
+      box-shadow: var(--shadow); transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .goal-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(242,125,22,0.3); }
+    .goal-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--maroon), var(--orange));
+    }
+    .goal-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+    .goal-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; color: var(--blue); margin-bottom: 8px; }
+    .goal-desc { font-size: 13px; color: var(--lgray); line-height: 1.7; margin-bottom: 20px; }
+    .goal-progress-wrap { margin-bottom: 12px; }
+    .goal-progress-bar {
+      height: 8px; background: var(--light2); border-radius: 4px; overflow: hidden; margin-bottom: 8px;
+    }
+    .goal-progress-fill {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--maroon), var(--orange));
+      transition: width 1.5s ease;
+    }
+    .goal-progress-meta { display: flex; justify-content: space-between; font-size: 12px; }
+    .goal-raised { font-weight: 700; color: var(--maroon); }
+    .goal-target { color: var(--lgray); }
+    .goal-pct { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: var(--orange); margin-bottom: 4px; }
+    .goal-donate-btn {
+      display: block; text-align: center; padding: 12px;
+      background: var(--maroon); color: var(--white); border-radius: 6px;
+      font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+      transition: var(--transition); margin-top: 16px;
+    }
+    .goal-donate-btn:hover { background: var(--orange); }
+
+    /* ── GIVING FORM ── */
+    .giving-section {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px;
+      align-items: start; margin-top: 60px;
+    }
+    .giving-form-wrap {
+      background: var(--white); border-radius: 20px;
+      padding: 48px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+    }
+    .giving-form-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 900;
+      font-size: 26px; color: var(--blue); margin-bottom: 6px;
+    }
+    .giving-form-sub { font-size: 14px; color: var(--lgray); margin-bottom: 32px; }
+
+    /* Amount selector */
+    .amount-selector { margin-bottom: 24px; }
+    .amount-label { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; display: block; }
+    .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .amount-btn {
+      padding: 14px 10px; border: 2px solid var(--border); border-radius: 8px;
+      background: var(--white); font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 15px; color: var(--blue);
+      cursor: pointer; transition: var(--transition); text-align: center;
+    }
+    .amount-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .amount-btn.active { border-color: var(--maroon); background: var(--maroon); color: var(--white); }
+    .amount-btn .kes { font-size: 10px; font-weight: 400; display: block; color: inherit; opacity: 0.7; }
+    .custom-amount-wrap { position: relative; }
+    .custom-amount-wrap input {
+      width: 100%; padding: 14px 16px 14px 60px;
+      border: 2px solid var(--border); border-radius: 8px;
+      font-size: 16px; font-weight: 700; color: var(--blue);
+      font-family: 'Montserrat', sans-serif; outline: none; transition: var(--transition);
+    }
+    .custom-amount-wrap input:focus { border-color: var(--orange); }
+    .custom-amount-wrap::before {
+      content: 'KES'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      font-size: 12px; font-weight: 700; color: var(--lgray); letter-spacing: 1px;
+    }
+
+    /* Frequency */
+    .frequency-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+    .freq-tab {
+      flex: 1; padding: 12px; border: 2px solid var(--border); border-radius: 8px;
+      background: var(--white); font-weight: 700; font-size: 13px; color: var(--lgray);
+      cursor: pointer; transition: var(--transition); text-align: center;
+    }
+    .freq-tab:hover { border-color: var(--orange); color: var(--orange); }
+    .freq-tab.active { border-color: var(--maroon); background: var(--maroon); color: var(--white); }
+
+    /* Designation */
+    .designation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .desig-btn {
+      padding: 12px 10px; border: 2px solid var(--border); border-radius: 8px;
+      background: var(--white); font-size: 12px; font-weight: 600; color: var(--blue);
+      cursor: pointer; transition: var(--transition); text-align: center; display: flex;
+      align-items: center; gap: 6px; justify-content: center;
+    }
+    .desig-btn:hover { border-color: var(--orange); }
+    .desig-btn.active { border-color: var(--maroon); background: rgba(115,14,32,0.06); color: var(--maroon); }
+
+    /* Payment methods */
+    .payment-section { margin-bottom: 24px; }
+    .payment-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .pay-tab {
+      flex: 1; min-width: 100px; padding: 14px 10px; border: 2px solid var(--border);
+      border-radius: 10px; background: var(--white); cursor: pointer;
+      transition: var(--transition); text-align: center;
+    }
+    .pay-tab:hover { border-color: var(--orange); }
+    .pay-tab.active { border-color: var(--maroon); background: rgba(115,14,32,0.04); }
+    .pay-tab .pt-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+    .pay-tab .pt-name { font-size: 11px; font-weight: 700; color: var(--blue); }
+    .pay-tab.active .pt-name { color: var(--maroon); }
+
+    /* Payment panels */
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; animation: step-in 0.3s ease; }
+
+    /* M-Pesa panel */
+    .mpesa-panel {
+      background: linear-gradient(135deg, #00a651, #007a3d);
+      border-radius: 12px; padding: 24px; color: var(--white); margin-bottom: 16px;
+    }
+    .mpesa-logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--white); margin-bottom: 4px; }
+    .mpesa-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-bottom: 20px; }
+    .mpesa-steps { display: flex; flex-direction: column; gap: 10px; }
+    .mpesa-step { display: flex; gap: 12px; align-items: flex-start; }
+    .ms-num {
+      width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .ms-text { font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.5; }
+    .ms-text strong { color: var(--white); }
+    .mpesa-paybill {
+      margin-top: 16px; padding: 16px; background: rgba(255,255,255,0.15);
+      border-radius: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .mpb-label { font-size: 11px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; }
+    .mpb-val { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--white); }
+    .mpesa-confirm-btn {
+      width: 100%; padding: 14px; background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4); border-radius: 8px;
+      color: var(--white); font-weight: 700; font-size: 13px; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer; transition: var(--transition); margin-top: 12px;
+    }
+    .mpesa-confirm-btn:hover { background: rgba(255,255,255,0.3); }
+
+    /* PayPal panel */
+    .paypal-panel {
+      background: #003087; border-radius: 12px; padding: 24px;
+      color: var(--white); margin-bottom: 16px; text-align: center;
+    }
+    .paypal-logo { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: #009cde; margin-bottom: 8px; }
+    .paypal-logo span { color: #012169; }
+    .paypal-desc { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 20px; }
+    .paypal-btn {
+      display: block; width: 100%; padding: 16px; background: #ffc439;
+      border: none; border-radius: 8px; font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: 16px; color: #003087; cursor: pointer;
+      transition: var(--transition);
+    }
+    .paypal-btn:hover { background: #f0b429; transform: translateY(-2px); }
+    .paypal-secure { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 10px; }
+
+    /* Bank Transfer panel */
+    .bank-panel {
+      background: var(--light); border-radius: 12px; padding: 24px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .bank-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--blue); margin-bottom: 16px; }
+    .bank-detail { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .bank-detail:last-child { border-bottom: none; }
+    .bd-label { font-size: 12px; color: var(--lgray); }
+    .bd-val { font-weight: 700; font-size: 14px; color: var(--blue); }
+
+    /* Card panel */
+    .card-panel { margin-bottom: 16px; }
+    .card-input-wrap { position: relative; margin-bottom: 16px; }
+    .card-input-wrap input {
+      width: 100%; padding: 14px 16px; border: 2px solid var(--border);
+      border-radius: 8px; font-size: 14px; color: var(--gray);
+      font-family: 'Open Sans', sans-serif; outline: none; transition: var(--transition);
+    }
+    .card-input-wrap input:focus { border-color: var(--orange); }
+    .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card-icons { display: flex; gap: 8px; margin-bottom: 16px; }
+    .card-icon { padding: 6px 12px; background: var(--light); border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--blue); border: 1px solid var(--border); }
+
+    /* Donor info */
+    .donor-info { margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 12px 16px; border: 2px solid var(--border);
+      border-radius: 8px; font-size: 14px; color: var(--gray);
+      font-family: 'Open Sans', sans-serif; outline: none; transition: var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--orange); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Anonymous checkbox */
+    .anon-check { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; cursor: pointer; }
+    .anon-check input { width: 18px; height: 18px; accent-color: var(--maroon); cursor: pointer; }
+    .anon-check span { font-size: 13px; color: var(--lgray); }
+
+    /* Donate button */
+    .donate-submit {
+      width: 100%; padding: 18px; background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+      color: var(--white); border: none; border-radius: 10px;
+      font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px;
+      letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+      transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .donate-submit:hover { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(115,14,32,0.3); }
+    .donate-secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--lgray); }
+
+    /* Giving sidebar */
+    .giving-sidebar {}
+    .impact-preview {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 16px; padding: 32px; border: 1px solid rgba(242,125,22,0.2);
+      margin-bottom: 24px;
+    }
+    .ip-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--white); margin-bottom: 20px; }
+    .ip-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ip-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ip-amount { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; color: var(--orange); min-width: 80px; }
+    .ip-impact { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    .testimonial-card-give {
+      background: var(--light); border-radius: 16px; padding: 28px;
+      border: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .tcg-quote { font-size: 32px; color: var(--orange); line-height: 1; margin-bottom: 12px; }
+    .tcg-text { font-size: 14px; color: var(--lgray); line-height: 1.8; font-style: italic; margin-bottom: 16px; }
+    .tcg-author { font-weight: 700; font-size: 13px; color: var(--blue); }
+    .tcg-role { font-size: 11px; color: var(--xlgray); }
+    .trust-badges { display: flex; flex-direction: column; gap: 10px; }
+    .trust-badge { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--light); border-radius: 8px; border: 1px solid var(--border); }
+    .tb-icon { font-size: 20px; }
+    .tb-text { font-size: 13px; color: var(--gray); font-weight: 600; }
+
+    /* Impact stats */
+    .impact-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; }
+    .is-card {
+      text-align: center; padding: 36px 20px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); transition: var(--transition);
+    }
+    .is-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .is-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+    .is-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 44px; color: var(--white); line-height: 1; }
+    .is-suffix { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 28px; color: var(--orange); }
+    .is-divider { width: 36px; height: 2px; background: var(--orange); margin: 10px auto; }
+    .is-label { font-size: 12px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Recurring giving */
+    .recurring-section {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 20px; padding: 60px; margin-top: 60px;
+      border: 1px solid rgba(242,125,22,0.2); position: relative; overflow: hidden;
+    }
+    .recurring-section::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.03;
+      background-image: repeating-linear-gradient(45deg, var(--orange) 0, var(--orange) 1px, transparent 0, transparent 30px);
+    }
+    .recurring-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .recurring-plans { display: flex; flex-direction: column; gap: 12px; }
+    .rp-card {
+      display: flex; align-items: center; gap: 16px; padding: 16px 20px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; transition: var(--transition); cursor: pointer;
+    }
+    .rp-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(242,125,22,0.3); }
+    .rp-amount { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--orange); min-width: 100px; }
+    .rp-period { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+    .rp-impact { font-size: 13px; color: rgba(255,255,255,0.65); flex: 1; }
+    .rp-arrow { color: var(--orange); font-size: 18px; }
+
+    /* Donor wall */
+    .donor-wall { margin-top: 60px; }
+    .donor-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .donor-chip {
+      display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+      background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+      font-size: 13px; color: var(--blue); font-weight: 600;
+      box-shadow: var(--shadow); transition: var(--transition);
+    }
+    .donor-chip:hover { border-color: rgba(242,125,22,0.3); transform: translateY(-2px); }
+    .donor-chip .dc-icon { font-size: 16px; }
+    .donor-chip .dc-anon { color: var(--lgray); font-weight: 400; }
+
+    /* Success message */
+    .donation-success {
+      display: none; text-align: center; padding: 40px;
+      background: linear-gradient(135deg, #1a3a1a, #2E7D32);
+      border-radius: 12px; margin-top: 20px;
+    }
+    .donation-success.show { display: block; animation: step-in 0.4s ease; }
+    .ds-icon { font-size: 60px; margin-bottom: 16px; display: block; }
+    .ds-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 24px; color: var(--white); margin-bottom: 8px; }
+    .ds-desc { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+
+    @media(max-width:900px){
+      .giving-hero{padding:120px 20px 60px;}
+      .giving-quick-stats{gap:24px;}
+      .goals-grid{grid-template-columns:1fr;}
+      .giving-section{grid-template-columns:1fr;}
+      .giving-form-wrap{padding:28px 20px;}
+      .amount-grid{grid-template-columns:repeat(2,1fr);}
+      .designation-grid{grid-template-columns:1fr;}
+      .impact-stats-grid{grid-template-columns:repeat(2,1fr);}
+      .recurring-inner{grid-template-columns:1fr;}
+      .recurring-section{padding:40px 20px;}
+      .form-row-2{grid-template-columns:1fr;}
+      .card-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div id="scroll-progress"></div>
+<!-- ANNOUNCEMENT -->
+<div class="announce-bar">
+  ❤️ <strong>Every gift shines light.</strong> Support NuruLife Productions today  · 
+  <a href="#give">Give Now →</a>
+<button class="announce-close">×</button>
+</div>
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="index.html">
+<div class="nav-logo-mark">NL</div>
+<div class="nav-logo-text"><div class="brand">NURULIFE</div><div class="sub">Productions</div></div>
+</a>
+<div class="nav-center">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="about.html">About</a>
+<a class="nav-link" href="productions.html">Productions</a>
+<a class="nav-link" href="fellowship.html">Fellowship</a>
+<a class="nav-link" href="services.html">Services</a>
+<a class="nav-link" href="blog.html">Blog</a>
+<a class="nav-link" href="contact.html">Contact</a>
+</div>
+<div class="nav-right">
+<div class="nav-social">
+<a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a>
+<a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a>
+<a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a>
+</div>
+<a class="nav-cta" href="#give" style="background:var(--orange);">❤️ Give Now</a>
+</div>
+<button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+<button class="mobile-menu-close">×</button>
+<nav class="mobile-menu-links">
+<a href="index.html">Home</a><a href="about.html">About</a>
+<a href="productions.html">Productions</a><a href="fellowship.html">Fellowship</a>
+<a href="services.html">Services</a><a href="blog.html">Blog</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="mobile-menu-social">
+<a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a>
+<a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a>
+<a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a>
+</div>
+</div>
+<!-- ═══ GIVING HERO ═══ -->
+<div class="giving-hero">
+<div class="giving-hero-glow"></div>
+<div class="giving-hero-content">
+<div class="giving-hero-badge">✦ Support NuruLife Productions</div>
+<h1 class="giving-hero-title">Invest in Stories That<br/><span class="hl">Change the World.</span></h1>
+<p class="giving-hero-desc">Every gift you give funds transformative films, develops emerging Christian creatives, and shines the light of Christ into Kenya's media landscape. You are not just donating — you are investing in a generation.</p>
+<p class="giving-hero-scripture">"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." — 2 Corinthians 9:7</p>
+<div class="giving-quick-stats">
+<div class="gqs-item"><span class="counter-num gqs-num" data-suffix="" data-target="6">0</span><span class="gqs-label">Productions Planned</span></div>
+<div class="gqs-item"><span class="counter-num gqs-num" data-suffix="" data-target="200">0</span><span class="gqs-label">Creatives to Train</span></div>
+<div class="gqs-item"><span class="counter-num gqs-num" data-suffix="K+" data-target="100">0</span><span class="gqs-label">Audience to Reach</span></div>
+<div class="gqs-item"><span class="counter-num gqs-num" data-suffix="" data-target="5">0</span><span class="gqs-label">Partnerships Target</span></div>
+</div>
+</div>
+</div>
+<!-- ═══ FUNDRAISING GOALS ═══ -->
+<section class="section">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Fundraising Goals</div>
+<h2 class="section-title">Where Your <span class="hl">Gift Goes</span></h2>
+<p class="section-desc" style="margin:0 auto;">Every shilling is designated to a specific purpose. Here are our current fundraising goals for 2026.</p>
+</div>
+<div class="goals-grid">
+<div class="goal-card fade-up">
+<span class="goal-icon">🎬</span>
+<div class="goal-name">Beneath the Silence Film</div>
+<div class="goal-desc">Fund the production of NuruLife's debut short film — from principal photography to post-production and premiere. This film is our proof of concept and our first major statement to the world.</div>
+<div class="goal-pct">42%</div>
+<div class="goal-progress-wrap">
+<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:42%"></div></div>
+<div class="goal-progress-meta">
+<span class="goal-raised">KES 126,000 raised</span>
+<span class="goal-target">Goal: KES 300,000</span>
+</div>
+</div>
+<a class="goal-donate-btn" href="#give">Fund This Film →</a>
+</div>
+<div class="goal-card fade-up delay-1">
+<span class="goal-icon">🎓</span>
+<div class="goal-name">Creative Fellowship Scholarships</div>
+<div class="goal-desc">Sponsor a Creative Fellowship member who cannot afford the fellowship fee. Every sponsored fellow is a creative gift unlocked, a story waiting to be told, a life transformed through training.</div>
+<div class="goal-pct">28%</div>
+<div class="goal-progress-wrap">
+<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:28%"></div></div>
+<div class="goal-progress-meta">
+<span class="goal-raised">KES 28,000 raised</span>
+<span class="goal-target">Goal: KES 100,000</span>
+</div>
+</div>
+<a class="goal-donate-btn" href="#give">Sponsor a Fellow →</a>
+</div>
+<div class="goal-card fade-up delay-2">
+<span class="goal-icon">🎙️</span>
+<div class="goal-name">Podcast Launch Fund</div>
+<div class="goal-desc">Fund the equipment, hosting, and production costs for the NuruLife Conversations podcast launch in September 2026. The podcast is our most accessible, lowest-cost content channel.</div>
+<div class="goal-pct">65%</div>
+<div class="goal-progress-wrap">
+<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:65%"></div></div>
+<div class="goal-progress-meta">
+<span class="goal-raised">KES 47,000 raised</span>
+<span class="goal-target">Goal: KES 72,600</span>
+</div>
+</div>
+<a class="goal-donate-btn" href="#give">Fund the Podcast →</a>
+</div>
+<div class="goal-card fade-up delay-3">
+<span class="goal-icon">⚖️</span>
+<div class="goal-name">I AM INNOCENT Stage Tour</div>
+<div class="goal-desc">Fund the multi-venue tour of NuruLife's second major production — a stage play addressing justice, redemption, and truth. Touring 3–5 venues across Kenya in August–September 2027.</div>
+<div class="goal-pct">8%</div>
+<div class="goal-progress-wrap">
+<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:8%"></div></div>
+<div class="goal-progress-meta">
+<span class="goal-raised">KES 24,000 raised</span>
+<span class="goal-target">Goal: KES 300,000</span>
+</div>
+</div>
+<a class="goal-donate-btn" href="#give">Fund the Tour →</a>
+</div>
+<div class="goal-card fade-up">
+<span class="goal-icon">🏢</span>
+<div class="goal-name">NuruLife Studios Setup</div>
+<div class="goal-desc">Fund the equipment and setup costs for NuruLife's first shared studio space in Nairobi — a podcast booth, photography area, and editing workstation for the team and Creative Fellowship members.</div>
+<div class="goal-pct">15%</div>
+<div class="goal-progress-wrap">
+<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:15%"></div></div>
+<div class="goal-progress-meta">
+<span class="goal-raised">KES 18,000 raised</span>
+<span class="goal-target">Goal: KES 120,000</span>
+</div>
+</div>
+<a class="goal-donate-btn" href="#give">Fund the Studio →</a>
+</div>
+<div class="goal-card fade-up delay-1">
+<span class="goal-icon">🌍</span>
+<div class="goal-name">General Operations Fund</div>
+<div class="goal-desc">Support NuruLife's day-to-day operations — legal registration, website, marketing, team development, and organizational systems. The foundation that makes everything else possible.</div>
+<div class="goal-pct">55%</div>
+<div class="goal-progress-wrap">
+<div class="goal-progress-bar"><div class="goal-progress-fill" style="width:55%"></div></div>
+<div class="goal-progress-meta">
+<span class="goal-raised">KES 55,000 raised</span>
+<span class="goal-target">Goal: KES 100,000</span>
+</div>
+</div>
+<a class="goal-donate-btn" href="#give">Support Operations →</a>
+</div>
+</div>
+</section>
+<!-- ═══ GIVING FORM ═══ -->
+<div class="section-full light-section" id="give">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto 60px;">
+<div class="section-tag" style="justify-content:center;">Make a Gift</div>
+<h2 class="section-title">Give <span class="hl">Today</span></h2>
+<p class="section-desc" style="margin:0 auto;">Choose your amount, select your payment method, and make a difference. Every gift — no matter the size — shines light.</p>
+</div>
+<div class="giving-section">
+<!-- FORM -->
+<div class="giving-form-wrap fade-left">
+<div class="giving-form-title">Make Your Gift</div>
+<div class="giving-form-sub">Secure · Transparent · Impactful</div>
+<!-- FREQUENCY -->
+<div style="margin-bottom:20px;">
+<span class="amount-label">Giving Frequency</span>
+<div class="frequency-tabs">
+<button class="freq-tab active" onclick="setFreq(this,'Once')">Give Once</button>
+<button class="freq-tab" onclick="setFreq(this,'Monthly')">Monthly</button>
+<button class="freq-tab" onclick="setFreq(this,'Quarterly')">Quarterly</button>
+<button class="freq-tab" onclick="setFreq(this,'Annually')">Annually</button>
+</div>
+</div>
+<!-- AMOUNT -->
+<div class="amount-selector">
+<span class="amount-label">Select Amount (KES)</span>
+<div class="amount-grid">
+<button class="amount-btn" onclick="setAmount(this,500)">500<span class="kes">KES</span></button>
+<button class="amount-btn" onclick="setAmount(this,1000)">1,000<span class="kes">KES</span></button>
+<button class="amount-btn active" onclick="setAmount(this,2500)">2,500<span class="kes">KES</span></button>
+<button class="amount-btn" onclick="setAmount(this,5000)">5,000<span class="kes">KES</span></button>
+<button class="amount-btn" onclick="setAmount(this,10000)">10,000<span class="kes">KES</span></button>
+<button class="amount-btn" onclick="setAmount(this,25000)">25,000<span class="kes">KES</span></button>
+</div>
+<div class="custom-amount-wrap">
+<input id="custom-amount" min="100" oninput="clearAmountBtns()" placeholder="Enter custom amount" type="number"/>
+</div>
+</div>
+<!-- DESIGNATION -->
+<div style="margin-bottom:24px;">
+<span class="amount-label">Designate Your Gift</span>
+<div class="designation-grid">
+<button class="desig-btn active" onclick="setDesig(this)">🎬 Beneath the Silence Film</button>
+<button class="desig-btn" onclick="setDesig(this)">🎓 Fellowship Scholarships</button>
+<button class="desig-btn" onclick="setDesig(this)">🎙️ Podcast Launch</button>
+<button class="desig-btn" onclick="setDesig(this)">⚖️ I AM INNOCENT Tour</button>
+<button class="desig-btn" onclick="setDesig(this)">🏢 NuruLife Studios</button>
+<button class="desig-btn" onclick="setDesig(this)">🌍 Where Most Needed</button>
+</div>
+</div>
+<!-- PAYMENT METHOD -->
+<div class="payment-section">
+<span class="amount-label">Payment Method</span>
+<div class="payment-tabs">
+<div class="pay-tab active" onclick="setPayment(this,'mpesa')">
+<span class="pt-icon">📱</span><span class="pt-name">M-Pesa</span>
+</div>
+<div class="pay-tab" onclick="setPayment(this,'paypal')">
+<span class="pt-icon">🅿️</span><span class="pt-name">PayPal</span>
+</div>
+<div class="pay-tab" onclick="setPayment(this,'card')">
+<span class="pt-icon">💳</span><span class="pt-name">Card</span>
+</div>
+<div class="pay-tab" onclick="setPayment(this,'bank')">
+<span class="pt-icon">🏦</span><span class="pt-name">Bank</span>
+</div>
+</div>
+<!-- M-PESA PANEL -->
+<div class="pay-panel active" id="panel-mpesa">
+<div class="mpesa-panel">
+<div class="mpesa-logo">M-PESA</div>
+<div class="mpesa-sub">Lipa Na M-Pesa · Paybill</div>
+<div class="mpesa-steps">
+<div class="mpesa-step"><div class="ms-num">1</div><div class="ms-text">Go to <strong>M-Pesa</strong> on your phone → Select <strong>Lipa Na M-Pesa</strong></div></div>
+<div class="mpesa-step"><div class="ms-num">2</div><div class="ms-text">Select <strong>Pay Bill</strong> → Enter Business Number: <strong>XXXXXXX</strong></div></div>
+<div class="mpesa-step"><div class="ms-num">3</div><div class="ms-text">Account Number: <strong>NURULIFE</strong> (or your name)</div></div>
+<div class="mpesa-step"><div class="ms-num">4</div><div class="ms-text">Enter Amount → Enter PIN → Confirm</div></div>
+<div class="mpesa-step"><div class="ms-num">5</div><div class="ms-text">You'll receive an M-Pesa confirmation SMS. <strong>Screenshot and email to nurulifeproduction@gmail.com</strong></div></div>
+</div>
+<div class="mpesa-paybill">
+<div><div class="mpb-label">Paybill Number</div><div class="mpb-val">XXXXXXX</div></div>
+<div><div class="mpb-label">Account</div><div class="mpb-val">NURULIFE</div></div>
+</div>
+<button class="mpesa-confirm-btn" onclick="confirmMpesa()">✓ I've Completed My M-Pesa Payment</button>
+</div>
+</div>
+<!-- PAYPAL PANEL -->
+<div class="pay-panel" id="panel-paypal">
+<div class="paypal-panel">
+<div class="paypal-logo">Pay<span>Pal</span></div>
+<div class="paypal-desc">Give securely via PayPal. Accepts all major cards and PayPal balance. Ideal for international donors.</div>
+<button class="paypal-btn" onclick="handlePayPal()">
+<span style="font-size:20px;">🅿️</span> Donate with PayPal
+              </button>
+<div class="paypal-secure">🔒 Secured by PayPal · nurulifeproduction@gmail.com</div>
+</div>
+<div style="padding:16px;background:var(--light);border-radius:8px;border:1px solid var(--border);font-size:13px;color:var(--lgray);">
+<strong style="color:var(--blue);">PayPal Email:</strong> nurulifeproduction@gmail.com<br/>
+              You can also send directly to this PayPal email from your PayPal account.
+            </div>
+</div>
+<!-- CARD PANEL -->
+<div class="pay-panel" id="panel-card">
+<div class="card-icons">
+<span class="card-icon">VISA</span>
+<span class="card-icon">MC</span>
+<span class="card-icon">AMEX</span>
+</div>
+<div class="card-panel">
+<div class="card-input-wrap">
+<input maxlength="19" oninput="formatCard(this)" placeholder="Card Number" type="text"/>
+</div>
+<div class="card-row">
+<div class="card-input-wrap"><input maxlength="7" placeholder="MM / YY" type="text"/></div>
+<div class="card-input-wrap"><input maxlength="4" placeholder="CVV" type="text"/></div>
+</div>
+<div class="card-input-wrap"><input placeholder="Name on Card" type="text"/></div>
+</div>
+<div style="padding:12px;background:rgba(46,125,50,0.08);border-radius:8px;border:1px solid rgba(46,125,50,0.2);font-size:12px;color:#2E7D32;display:flex;align-items:center;gap:8px;">
+              🔒 Your card details are encrypted and secure. We never store card information.
+            </div>
+</div>
+<!-- BANK PANEL -->
+<div class="pay-panel" id="panel-bank">
+<div class="bank-panel">
+<div class="bank-title">🏦 Bank Transfer Details</div>
+<div class="bank-detail"><span class="bd-label">Account Name</span><span class="bd-val">NuruLife Productions</span></div>
+<div class="bank-detail"><span class="bd-label">Bank Name</span><span class="bd-val">[Bank Name — TBC upon registration]</span></div>
+<div class="bank-detail"><span class="bd-label">Account Number</span><span class="bd-val">[Account No. — TBC]</span></div>
+<div class="bank-detail"><span class="bd-label">Branch</span><span class="bd-val">Nairobi, Kenya</span></div>
+<div class="bank-detail"><span class="bd-label">Reference</span><span class="bd-val">Your Name + NURULIFE</span></div>
+</div>
+<div style="padding:12px;background:var(--light);border-radius:8px;border:1px solid var(--border);font-size:13px;color:var(--lgray);">
+              After transferring, please email your proof of payment to <strong>nurulifeproduction@gmail.com</strong> with your name and the amount.
+            </div>
+</div>
+</div>
+<!-- DONOR INFO -->
+<div class="donor-info">
+<span class="amount-label">Your Information</span>
+<div class="form-row-2">
+<div class="form-group"><label>First Name</label><input placeholder="First name" type="text"/></div>
+<div class="form-group"><label>Last Name</label><input placeholder="Last name" type="text"/></div>
+</div>
+<div class="form-group"><label>Email Address</label><input placeholder="your@email.com" type="email"/></div>
+<div class="form-group"><label>Phone (for M-Pesa confirmation)</label><input placeholder="+254 700 000 000" type="tel"/></div>
+<label class="anon-check">
+<input id="anon-check" type="checkbox"/>
+<span>Make my donation anonymous (your name won't appear on our donor wall)</span>
+</label>
+</div>
+<!-- DONATE BUTTON -->
+<button class="donate-submit" onclick="handleDonate()">
+          ❤️ Give Now — KES <span id="donate-amount-display">2,500</span>
+</button>
+<div class="donate-secure">
+          🔒 Secure · Transparent · Every shilling accounted for
+        </div>
+<!-- SUCCESS MESSAGE -->
+<div class="donation-success" id="donation-success">
+<span class="ds-icon">🙏</span>
+<div class="ds-title">Thank You for Your Gift!</div>
+<div class="ds-desc">Your generosity is shining light. You'll receive a confirmation email at the address you provided. For M-Pesa donations, please send your confirmation SMS screenshot to <strong>nurulifeproduction@gmail.com</strong>.</div>
+</div>
+</div>
+<!-- SIDEBAR -->
+<div class="giving-sidebar fade-right">
+<!-- IMPACT PREVIEW -->
+<div class="impact-preview">
+<div class="ip-title">💡 What Your Gift Does</div>
+<div class="ip-item">
+<div class="ip-amount">KES 500</div>
+<div class="ip-impact">Covers one Creative Fellowship session for a fellow who cannot afford the fee</div>
+</div>
+<div class="ip-item">
+<div class="ip-amount">KES 1,000</div>
+<div class="ip-impact">Funds one podcast episode production — reaching hundreds of listeners</div>
+</div>
+<div class="ip-item">
+<div class="ip-amount">KES 2,500</div>
+<div class="ip-impact">Covers one day of film pre-production for Beneath the Silence</div>
+</div>
+<div class="ip-item">
+<div class="ip-amount">KES 5,000</div>
+<div class="ip-impact">Sponsors one Creative Fellowship member for a full month of training</div>
+</div>
+<div class="ip-item">
+<div class="ip-amount">KES 10,000</div>
+<div class="ip-impact">Funds one day of principal photography on Beneath the Silence</div>
+</div>
+<div class="ip-item">
+<div class="ip-amount">KES 25,000</div>
+<div class="ip-impact">Covers the full fellowship fee for one Creative Fellow for 6 months</div>
+</div>
+<div class="ip-item">
+<div class="ip-amount">KES 50,000+</div>
+<div class="ip-impact">Named sponsor of a production — your name in the credits and all marketing</div>
+</div>
+</div>
+<!-- TESTIMONIAL -->
+<div class="testimonial-card-give">
+<div class="tcg-quote">"</div>
+<div class="tcg-text">Invest in stories that change the world. Every shilling given to NuruLife Productions is a seed planted in the next generation of African Christian creatives. We are not just building a production company — we are building a movement.</div>
+<div class="tcg-author">Brian Ingwee</div>
+<div class="tcg-role">CEO &amp; Co-Founder, NuruLife Productions</div>
+</div>
+<!-- TRUST BADGES -->
+<div class="trust-badges">
+<div class="trust-badge"><span class="tb-icon">🔒</span><span class="tb-text">All donations are secure and encrypted</span></div>
+<div class="trust-badge"><span class="tb-icon">📊</span><span class="tb-text">Annual financial reports published</span></div>
+<div class="trust-badge"><span class="tb-icon">✉️</span><span class="tb-text">Donation receipts sent within 24 hours</span></div>
+<div class="trust-badge"><span class="tb-icon">🙏</span><span class="tb-text">Every donor prayed for by name</span></div>
+<div class="trust-badge"><span class="tb-icon">📱</span><span class="tb-text">Questions? nurulifeproduction@gmail.com</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ═══ IMPACT STATS ═══ -->
+<div class="section-full maroon-section">
+<div class="section-inner" style="padding-top:100px;padding-bottom:100px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;color:rgba(255,255,255,0.5);">Your Impact</div>
+<h2 class="section-title text-white">What We're <span class="hl-o">Building Together</span></h2>
+</div>
+<div class="impact-stats-grid">
+<div class="is-card fade-up">
+<span class="is-icon">🎬</span>
+<div><span class="counter-num is-num" data-suffix="" data-target="6">0</span><span class="is-suffix">+</span></div>
+<div class="is-divider"></div>
+<span class="is-label">Productions by 2029</span>
+</div>
+<div class="is-card fade-up delay-1">
+<span class="is-icon">👥</span>
+<div><span class="counter-num is-num" data-suffix="" data-target="200">0</span><span class="is-suffix">+</span></div>
+<div class="is-divider"></div>
+<span class="is-label">Creatives Trained</span>
+</div>
+<div class="is-card fade-up delay-2">
+<span class="is-icon">🌍</span>
+<div><span class="counter-num is-num" data-suffix="" data-target="100">0</span><span class="is-suffix">K+</span></div>
+<div class="is-divider"></div>
+<span class="is-label">Lives Reached</span>
+</div>
+<div class="is-card fade-up delay-3">
+<span class="is-icon">🎙️</span>
+<div><span class="counter-num is-num" data-suffix="" data-target="36">0</span><span class="is-suffix"></span></div>
+<div class="is-divider"></div>
+<span class="is-label">Podcast Episodes</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ═══ RECURRING GIVING ═══ -->
+<section class="section">
+<div class="recurring-section fade-up">
+<div class="recurring-inner">
+<div>
+<div class="section-tag" style="color:var(--orange);">Monthly Giving</div>
+<h2 class="section-title text-white">Become a <span class="hl-o">Light Bearer</span></h2>
+<p class="section-desc" style="color:rgba(255,255,255,0.6);">Monthly giving is the most powerful way to support NuruLife Productions. It gives us the financial stability to plan, produce, and develop talent consistently — without the uncertainty of one-time gifts.</p>
+<p class="section-desc" style="color:rgba(255,255,255,0.6);margin-top:12px;">As a monthly Light Bearer, you'll receive: exclusive behind-the-scenes updates, early access to new content, a personal thank-you from the team, and your name on our Light Bearers wall.</p>
+<div style="margin-top:28px;">
+<a class="btn btn-primary btn-lg" href="#give">Become a Light Bearer →</a>
+</div>
+</div>
+<div>
+<div style="font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">Monthly Giving Plans</div>
+<div class="recurring-plans">
+<div class="rp-card" onclick="setMonthly(500)">
+<div><div class="rp-amount">KES 500</div><div class="rp-period">per month</div></div>
+<div class="rp-impact">Funds one fellowship session per month for a sponsored fellow</div>
+<div class="rp-arrow">→</div>
+</div>
+<div class="rp-card" onclick="setMonthly(1000)">
+<div><div class="rp-amount">KES 1,000</div><div class="rp-period">per month</div></div>
+<div class="rp-impact">Covers monthly podcast production costs for one episode</div>
+<div class="rp-arrow">→</div>
+</div>
+<div class="rp-card" onclick="setMonthly(2500)">
+<div><div class="rp-amount">KES 2,500</div><div class="rp-period">per month</div></div>
+<div class="rp-impact">Sponsors one Creative Fellow's full monthly training costs</div>
+<div class="rp-arrow">→</div>
+</div>
+<div class="rp-card" onclick="setMonthly(5000)">
+<div><div class="rp-amount">KES 5,000</div><div class="rp-period">per month</div></div>
+<div class="rp-impact">Covers monthly operational costs + contributes to film production</div>
+<div class="rp-arrow">→</div>
+</div>
+<div class="rp-card" onclick="setMonthly(10000)">
+<div><div class="rp-amount">KES 10,000</div><div class="rp-period">per month</div></div>
+<div class="rp-impact">Named Light Bearer — full production sponsorship + all benefits</div>
+<div class="rp-arrow">→</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ═══ DONOR WALL ═══ -->
+<div class="section-full light-section">
+<div class="section-inner" style="padding-top:80px;padding-bottom:80px;">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Our Donors</div>
+<h2 class="section-title">The Light <span class="hl">Bearers</span></h2>
+<p class="section-desc" style="margin:0 auto;">These are the people and organizations who are investing in NuruLife Productions and the next generation of African Christian creatives. We are deeply grateful.</p>
+</div>
+<div class="donor-wall">
+<div class="donor-grid">
+<div class="donor-chip"><span class="dc-icon">⛪</span> MUT Christian Union</div>
+<div class="donor-chip"><span class="dc-icon">🏢</span> Ingweplex Consultancy</div>
+<div class="donor-chip"><span class="dc-icon">👤</span> <span class="dc-anon">Anonymous Donor</span></div>
+<div class="donor-chip"><span class="dc-icon">👤</span> <span class="dc-anon">Anonymous Donor</span></div>
+<div class="donor-chip"><span class="dc-icon">⛪</span> [Your Church Here]</div>
+<div class="donor-chip"><span class="dc-icon">❤️</span> <span class="dc-anon">Anonymous Donor</span></div>
+<div class="donor-chip" style="border-style:dashed;border-color:rgba(242,125,22,0.4);background:rgba(242,125,22,0.04);">
+<span class="dc-icon">✦</span> <span style="color:var(--orange);font-weight:700;">Your Name Here</span>
+</div>
+</div>
+<p style="text-align:center;margin-top:24px;font-size:13px;color:var(--lgray);">Want your name on this wall? <a href="#give" style="color:var(--maroon);font-weight:700;">Make a gift today →</a></p>
+</div>
+</div>
+</div>
+<!-- ═══ OTHER WAYS TO GIVE ═══ -->
+<section class="section">
+<div class="fade-up text-center" style="max-width:600px;margin:0 auto;">
+<div class="section-tag" style="justify-content:center;">Other Ways to Give</div>
+<h2 class="section-title">More Ways to <span class="hl">Support</span></h2>
+</div>
+<div class="grid-3" style="margin-top:48px;">
+<div class="card fade-up" style="padding:32px;text-align:center;">
+<div style="font-size:40px;margin-bottom:16px;">🎬</div>
+<div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:17px;color:var(--blue);margin-bottom:8px;">Sponsor a Production</div>
+<div style="font-size:13px;color:var(--lgray);line-height:1.7;margin-bottom:20px;">Become a named sponsor of a specific NuruLife production. Your brand or name in the credits, on all marketing materials, and at the premiere event.</div>
+<a class="btn btn-outline btn-sm" href="contact.html">Enquire →</a>
+</div>
+<div class="card fade-up delay-1" style="padding:32px;text-align:center;">
+<div style="font-size:40px;margin-bottom:16px;">🎓</div>
+<div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:17px;color:var(--blue);margin-bottom:8px;">Sponsor a Fellow</div>
+<div style="font-size:13px;color:var(--lgray);line-height:1.7;margin-bottom:20px;">Sponsor a Creative Fellowship member's full 6-month programme (KES 3,000–5,000). You'll receive updates on their progress and be invited to their graduation.</div>
+<a class="btn btn-outline btn-sm" href="contact.html">Sponsor a Fellow →</a>
+</div>
+<div class="card fade-up delay-2" style="padding:32px;text-align:center;">
+<div style="font-size:40px;margin-bottom:16px;">🤝</div>
+<div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:17px;color:var(--blue);margin-bottom:8px;">In-Kind Donations</div>
+<div style="font-size:13px;color:var(--lgray);line-height:1.7;margin-bottom:20px;">Donate equipment (cameras, microphones, lighting, computers), venue space, professional services, or other in-kind support that directly enables our work.</div>
+<a class="btn btn-outline btn-sm" href="contact.html">Contact Us →</a>
+</div>
+</div>
+</section>
+<div class="newsletter-strip">
+<div class="newsletter-inner">
+<div class="newsletter-text"><h3>Stay in the Light</h3><p>Get updates on how your gifts are making an impact.</p></div>
+<form class="newsletter-form" onsubmit="return false;"><input placeholder="Your email address" type="email"/><button type="submit">Subscribe</button></form>
+</div>
+</div>
+<footer>
+<div class="footer-inner">
+<div class="footer-top">
+<div class="footer-brand">
+<div class="fb-logo">NURU<span>LIFE</span> PRODUCTIONS</div>
+<div class="fb-tag">Shining Light · Transforming Lives</div>
+<div class="fb-desc">A Kenyan Christian media movement producing transformative films, stage productions, podcasts, and creative arts content.</div>
+<div class="fb-scripture">"You are the light of the world." — Matthew 5:14</div>
+<div class="footer-social">
+<a href="https://instagram.com/NuruLifeProductions" target="_blank">📸</a>
+<a href="https://youtube.com/@NuruLifeProductions" target="_blank">▶️</a>
+<a href="https://tiktok.com/@NuruLifeProductions" target="_blank">🎵</a>
+<a href="mailto:nurulifeproduction@gmail.com">✉️</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Navigate</h4>
+<ul>
+<li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+<li><a href="productions.html">Productions</a></li><li><a href="fellowship.html">Fellowship</a></li>
+<li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Give</h4>
+<ul>
+<li><a href="#give">Make a Gift</a></li>
+<li><a href="#give">Monthly Giving</a></li>
+<li><a href="contact.html">Sponsor a Production</a></li>
+<li><a href="contact.html">Sponsor a Fellow</a></li>
+<li><a href="contact.html">In-Kind Donations</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Contact</h4>
+<ul>
+<li><a href="mailto:nurulifeproduction@gmail.com">nurulifeproduction@gmail.com</a></li>
+<li><a href="https://instagram.com/NuruLifeProductions" target="_blank">@NuruLifeProductions</a></li>
+<li><a href="https://wa.me/254000000000" target="_blank">WhatsApp</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 <span class="hl">NuruLife Productions</span>. All rights reserved. Brand by <span class="hl">Ingweplex</span>.</p>
+<div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+</div>
+</div>
+</footer>
+<button id="back-to-top">↑</button>
+<a href="https://wa.me/254000000000" id="whatsapp-btn" target="_blank">💬</a>
+<script src="js/main.js"></script>
+<script>
+  // ── AMOUNT SELECTOR ──────────────────────────────────────────
+  let selectedAmount = 2500;
+  let selectedFreq = 'Once';
+
+  function setAmount(btn, amount) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('custom-amount').value = '';
+    selectedAmount = amount;
+    updateDonateBtn();
+  }
+
+  function clearAmountBtns() {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    const val = parseInt(document.getElementById('custom-amount').value) || 0;
+    selectedAmount = val;
+    updateDonateBtn();
+  }
+
+  function updateDonateBtn() {
+    const display = document.getElementById('donate-amount-display');
+    if (display) display.textContent = selectedAmount.toLocaleString();
+  }
+
+  // ── FREQUENCY ────────────────────────────────────────────────
+  function setFreq(btn, freq) {
+    document.querySelectorAll('.freq-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedFreq = freq;
+  }
+
+  // ── DESIGNATION ──────────────────────────────────────────────
+  function setDesig(btn) {
+    document.querySelectorAll('.desig-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ── PAYMENT METHOD ───────────────────────────────────────────
+  function setPayment(tab, method) {
+    document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pay-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel = document.getElementById('panel-' + method);
+    if (panel) panel.classList.add('active');
+  }
+
+  // ── MONTHLY GIVING ───────────────────────────────────────────
+  function setMonthly(amount) {
+    selectedAmount = amount;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('custom-amount').value = amount;
+    document.querySelectorAll('.freq-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.freq-tab')[1].classList.add('active');
+    updateDonateBtn();
+    document.getElementById('give').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── DONATE HANDLER ───────────────────────────────────────────
+  function handleDonate() {
+    const activePayment = document.querySelector('.pay-tab.active .pt-name').textContent;
+    if (activePayment === 'M-Pesa') {
+      alert('Please complete your M-Pesa payment using the Paybill details shown, then click "I\'ve Completed My M-Pesa Payment".');
+      return;
+    }
+    if (activePayment === 'PayPal') {
+      handlePayPal();
+      return;
+    }
+    // Simulate card/bank processing
+    const btn = document.querySelector('.donate-submit');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.style.display = 'none';
+      document.getElementById('donation-success').classList.add('show');
+    }, 2000);
+  }
+
+  function confirmMpesa() {
+    document.querySelector('.donate-submit').style.display = 'none';
+    document.getElementById('donation-success').classList.add('show');
+  }
+
+  function handlePayPal() {
+    window.open('https://paypal.me/nurulifeproductions', '_blank');
+  }
+
+  // ── CARD FORMATTER ───────────────────────────────────────────
+  function formatCard(input) {
+    let val = input.value.replace(/\D/g, '').substring(0, 16);
+    input.value = val.replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  // ── PROGRESS BARS ANIMATION ──────────────────────────────────
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.goal-progress-fill');
+        fills.forEach(fill => {
+          const width = fill.style.width;
+          fill.style.width = '0%';
+          setTimeout(() => { fill.style.width = width; }, 200);
+        });
+        progressObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.goal-card').forEach(card => progressObserver.observe(card));
+</script>
+</body>
+</html>
